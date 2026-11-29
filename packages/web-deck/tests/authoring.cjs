@@ -72,14 +72,48 @@ for (const number of directories) {
           `${label}: use concise noun phrases in ${key}`);
       }
     }
+    const normalizeConcept = text => text.replace(/\([^)]*\)/g, '').replace(/^\d+\.\s*/, '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const conceptHeads = {ko: [], en: []};
+    const conceptKeys = new Set();
     for (const [, list] of prose.matchAll(/<dl\b[^>]*class="[^"]*wd-lesson-concepts[^"]*"[^>]*>([\s\S]*?)<\/dl>/g)) {
       const terms = [...list.matchAll(/<dt>([\s\S]*?)<\/dt>/g)];
       assert.ok(terms.length, `${label}: empty concept list`);
       for (const [, term] of terms) {
         assert.match(term, /^<strong\b[^>]*data-wd-i18n="[^"]+"[^>]*>[^<]+<\/strong>$/, `${label}: bold concept-definition required`);
         const key = term.match(/data-wd-i18n="([^"]+)"/)[1];
-        if (!originalContent) for (const locale of ['ko', 'en']) assert.match(messages[locale][key], /\S - \S/,
-          `${label}: missing concept - definition in ${locale}.${key}`);
+        conceptKeys.add(key);
+        if (!originalContent) for (const locale of ['ko', 'en']) {
+          assert.match(messages[locale][key], /\S - \S/, `${label}: missing concept - definition in ${locale}.${key}`);
+          const head = normalizeConcept(messages[locale][key].split(' - ')[0]);
+          if (head) {
+            assert.ok(!conceptHeads[locale].includes(head), `${label}: duplicate concept "${head}" in ${locale} concept list`);
+            conceptHeads[locale].push(head);
+          }
+        }
+      }
+    }
+    if (!originalContent && (!Number.isFinite(week) || week >= 11)) {
+      for (const locale of ['ko', 'en']) {
+        if (conceptHeads[locale].length < 2) continue;
+        const headSet = new Set(conceptHeads[locale]);
+        for (const [, tbody] of prose.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)) {
+          const rowHeads = [];
+          for (const [, tr] of tbody.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+            const cell = tr.match(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/);
+            if (!cell) continue;
+            const key = cell[0].match(/data-wd-i18n="([^"]+)"/)?.[1];
+            const text = key && messages[locale][key] ? messages[locale][key] : decode(cell[1].replace(/<[^>]+>/g, ''));
+            rowHeads.push(normalizeConcept(text));
+          }
+          const overlap = rowHeads.filter(head => headSet.has(head));
+          assert.ok(overlap.length < 2, `${label}: duplicate concept explanation in table (${locale}: ${overlap.join(', ')})`);
+        }
+        const otherHeads = [...prose.matchAll(/<(?:strong|h[34])\b[^>]*data-wd-i18n="([^"]+)"[^>]*>/g)]
+          .map(match => match[1])
+          .filter(key => !conceptKeys.has(key) && messages[locale][key])
+          .map(key => normalizeConcept(messages[locale][key].split(' - ')[0]));
+        const blockOverlap = otherHeads.filter(head => headSet.has(head));
+        assert.ok(blockOverlap.length < 2, `${label}: duplicate concept explanation across blocks (${locale}: ${blockOverlap.join(', ')})`);
       }
     }
     if (/wd-slide--content/.test(attributes)) {

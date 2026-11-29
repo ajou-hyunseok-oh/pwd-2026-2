@@ -1,0 +1,310 @@
+[
+  {
+    "number": 1,
+    "id": "cover",
+    "kind": "cover",
+    "title": "실전 웹서비스개발 – 11주차",
+    "subtitle": "도메인 연결 · 검색최적화·분석 · AI 연동 · 수익화"
+  },
+  {
+    "number": 2,
+    "id": "domain-ops",
+    "kind": "chapter",
+    "title": "도메인 구입과 사이트 연결",
+    "subtitle": "도메인 구입 · DNS 연결 · HTTPS 보안과 배포 주소 정리",
+    "sources": []
+  },
+  {
+    "number": 3,
+    "id": "domain-concept",
+    "kind": "content",
+    "title": "도메인 (Domain)의 이해",
+    "subtitle": "숫자 IP 주소 대신 사람이 읽고 기억하기 쉽게 붙인 내 서비스의 고유 주소",
+    "sources": [
+      "https://vercel.com/docs/domains"
+    ]
+  },
+  {
+    "number": 4,
+    "id": "dns-server-concept",
+    "kind": "content",
+    "title": "DNS 서버 (DNS Server)의 이해",
+    "subtitle": "도메인 이름을 실제 서버 주소로 변환해 브라우저에 안내하는 인터넷 전화번호부",
+    "sources": [
+      "https://developers.cloudflare.com/dns/"
+    ]
+  },
+  {
+    "number": 5,
+    "id": "web-hosting-concept",
+    "kind": "content",
+    "title": "웹 호스팅 (Web Hosting)의 이해",
+    "subtitle": "실제 웹사이트 화면 파일과 백엔드 API 코드를 24시간 실행해 응답하는 서버 공간",
+    "sources": [
+      "https://vercel.com/docs/domains",
+      "https://render.com/docs/custom-domains"
+    ]
+  },
+  {
+    "number": 6,
+    "id": "dns-record-types",
+    "kind": "content",
+    "title": "DNS 레코드의 종류와 루트·서브도메인 규칙",
+    "subtitle": "도메인을 서버에 연결할 때 실제로 입력하는 4가지 레코드 이해",
+    "sources": [
+      "https://vercel.com/docs/domains",
+      "https://render.com/docs/custom-domains"
+    ]
+  },
+  {
+    "number": 7,
+    "id": "guide-buy-domain",
+    "kind": "content",
+    "title": "따라하기: 도메인 구입과 등록기관 선택",
+    "subtitle": "2026년 대중적 등록기관 비교와 초심자 추천 구입·DNS 위임 절차",
+    "sources": [
+      "https://developers.cloudflare.com/registrar/"
+    ]
+  },
+  {
+    "number": 8,
+    "id": "guide-connect-vercel-render",
+    "kind": "content",
+    "title": "따라하기: Vercel과 Render 커스텀 도메인 연결",
+    "subtitle": "제작한 React 프론트엔드와 Express API 서버에 내 도메인을 붙이는 순서",
+    "sources": [
+      "https://vercel.com/docs/domains",
+      "https://render.com/docs/custom-domains"
+    ]
+  },
+  {
+    "number": 9,
+    "id": "samesite-https-concept",
+    "kind": "content",
+    "title": "HTTPS 자동 인증서와 Same-Site 도메인 통합",
+    "subtitle": "도메인을 하나로 묶었을 때 보안 통신과 브라우저 쿠키 동작이 쉬워지는 이유",
+    "sources": [
+      "https://web.dev/articles/same-site-same-origin",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    ]
+  },
+  {
+    "number": 10,
+    "id": "guide-post-domain-update",
+    "kind": "content",
+    "title": "따라하기: 도메인 전환 후 4곳 설정 일괄 갱신",
+    "subtitle": "도메인만 바꾸고 로그인·API가 깨지지 않도록 반드시 수정할 체크리스트",
+    "sources": [
+      "https://supabase.com/docs/guides/auth/redirect-urls"
+    ]
+  },
+  {
+    "number": 11,
+    "id": "search-optimization",
+    "kind": "chapter",
+    "title": "검색 최적화(SEO·AEO·GEO)와 운영 지표 분석",
+    "subtitle": "SEO·AEO·GEO의 의미와 중요성 · 메타태그·JSON-LD·llms.txt 개선 · Search Console과 GA4 지표 분석",
+    "sources": []
+  },
+  {
+    "number": 12,
+    "id": "seo-aeo-geo-concept",
+    "kind": "content",
+    "title": "SEO · AEO · GEO의 개념과 2026년의 중요성",
+    "subtitle": "링크 클릭 중심 검색에서 직접 답변과 생성형 AI 인용으로 넓어진 서비스 유입",
+    "sources": [
+      "https://developers.google.com/search"
+    ]
+  },
+  {
+    "number": 13,
+    "id": "guide-seo-meta-crawl",
+    "kind": "content",
+    "title": "따라하기: SEO 기본 설정과 React SPA 대응",
+    "subtitle": "검색 결과 제목·SNS 미리보기·크롤링 파일 설정과 CSR 한계 보완",
+    "sources": [
+      "https://developers.google.com/search"
+    ]
+  },
+  {
+    "number": 14,
+    "id": "aeo-jsonld-guide",
+    "kind": "content",
+    "title": "따라하기: AEO와 Schema.org JSON-LD 적용",
+    "subtitle": "검색·답변 엔진이 가게 이름·주소·영업시간을 오해 없이 읽게 만드는 표준",
+    "sources": [
+      "https://schema.org/Restaurant",
+      "https://developers.google.com/search"
+    ]
+  },
+  {
+    "number": 15,
+    "id": "geo-crawlers-llmstxt-guide",
+    "kind": "content",
+    "title": "따라하기: GEO와 AI 크롤러 제어 · llms.txt",
+    "subtitle": "학습용 봇과 검색·인용용 봇을 구분 허용하고 에이전트용 요약 파일 제공",
+    "sources": [
+      "https://llmstxt.org/",
+      "https://developers.google.com/search"
+    ]
+  },
+  {
+    "number": 16,
+    "id": "guide-google-naver-index",
+    "kind": "content",
+    "title": "따라하기: 구글 · 네이버 사이트 색인 등록",
+    "subtitle": "검색엔진에 내 도메인을 공식 등록하고 첫 페이지 색인을 시작하는 4단계",
+    "sources": [
+      "https://developers.google.com/search",
+      "https://searchadvisor.naver.com/"
+    ]
+  },
+  {
+    "number": 17,
+    "id": "ops-analytics-concept-guide",
+    "kind": "content",
+    "title": "운영 지표 분석: Search Console · GA4 · 현대 스택",
+    "subtitle": "검색 유입·사용자 행동·실제 속도를 측정하고 개인정보 동의를 지키는 방법",
+    "sources": [
+      "https://developers.google.com/tag-platform/security/concepts/consent-mode"
+    ]
+  },
+  {
+    "number": 18,
+    "id": "ai-integration",
+    "kind": "chapter",
+    "title": "AI 모델(OpenAI·Gemini) 서비스 연동",
+    "subtitle": "서버 경유 API 연동 · 구조화 출력 · SSE 스트리밍 · RAG 확장 · 비용·속도·Rate Limit 관리",
+    "sources": []
+  },
+  {
+    "number": 19,
+    "id": "ai-api-proxy-concept",
+    "kind": "content",
+    "title": "내 서비스에 AI를 붙이는 원리: 서버 프록시 구조",
+    "subtitle": "브라우저에서 직접 AI API를 호출하면 안 되는 이유와 백엔드 중계 흐름",
+    "sources": [
+      "https://platform.openai.com/docs/",
+      "https://ai.google.dev/gemini-api/docs"
+    ]
+  },
+  {
+    "number": 20,
+    "id": "guide-openai-gemini-setup",
+    "kind": "content",
+    "title": "따라하기: OpenAI · Gemini 연동과 Vercel AI SDK",
+    "subtitle": "API 키 발급부터 2026년 Node.js 백엔드 표준 SDK 선택 및 첫 호출까지",
+    "sources": [
+      "https://ai-sdk.dev/docs",
+      "https://platform.openai.com/docs/",
+      "https://ai.google.dev/gemini-api/docs"
+    ]
+  },
+  {
+    "number": 21,
+    "id": "guide-structured-output",
+    "kind": "content",
+    "title": "따라하기: 구조화 출력(Structured Outputs) 구현",
+    "subtitle": "자연어 대신 앱 코드가 바로 쓸 수 있는 JSON 스키마 응답을 보장하는 방법",
+    "sources": [
+      "https://ai-sdk.dev/docs",
+      "https://ai.google.dev/gemini-api/docs"
+    ]
+  },
+  {
+    "number": 22,
+    "id": "guide-sse-and-rag",
+    "kind": "content",
+    "title": "따라하기: SSE 스트리밍과 Supabase pgvector RAG",
+    "subtitle": "체감 응답 속도를 높이는 스트리밍과 내 DB 데이터를 근거로 답하는 RAG 구조",
+    "sources": [
+      "https://supabase.com/docs/guides/ai"
+    ]
+  },
+  {
+    "number": 23,
+    "id": "guide-ai-cost-safety",
+    "kind": "content",
+    "title": "따라하기: AI 기능의 비용 · 지연 · 보안 안전장치",
+    "subtitle": "실서비스 배포 전 반드시 붙이는 캐싱·모델 티어링·호출 제한·출력 검증",
+    "sources": [
+      "https://platform.openai.com/docs/",
+      "https://docs.anthropic.com/",
+      "https://ai.google.dev/gemini-api/docs"
+    ]
+  },
+  {
+    "number": 24,
+    "id": "monetization",
+    "kind": "chapter",
+    "title": "웹 서비스 수익화: 구글 웹광고와 간편 결제",
+    "subtitle": "Google AdSense · ads.txt · CLS 관리 · 카카오페이·네이버페이·카드 통합 결제 연동과 서버 검증",
+    "sources": []
+  },
+  {
+    "number": 25,
+    "id": "monetization-concept",
+    "kind": "content",
+    "title": "웹 서비스 수익화 모델과 실서비스 요건",
+    "subtitle": "내 서비스의 트래픽과 가치에 맞춰 광고 · 간편결제 · MoR을 선택하는 기준",
+    "sources": [
+      "https://support.google.com/adsense",
+      "https://docs.tosspayments.com",
+      "https://developers.portone.io"
+    ]
+  },
+  {
+    "number": 26,
+    "id": "guide-adsense-setup",
+    "kind": "content",
+    "title": "따라하기: 구글 웹광고(AdSense) 신청과 ads.txt",
+    "subtitle": "사이트 심사 통과부터 루트 ads.txt 배치와 광고 스크립트 연결까지",
+    "sources": [
+      "https://support.google.com/adsense"
+    ]
+  },
+  {
+    "number": 27,
+    "id": "guide-spa-ads-cls",
+    "kind": "content",
+    "title": "따라하기: React SPA 광고 배치와 CLS · 정책 수칙",
+    "subtitle": "광고 로딩으로 화면이 밀리는 현상(CLS)을 막고 계정 정지를 피하는 방법",
+    "sources": [
+      "https://support.google.com/adsense"
+    ]
+  },
+  {
+    "number": 28,
+    "id": "korean-payment-hub-concept",
+    "kind": "content",
+    "title": "카카오페이 · 네이버페이 · 카드 간편 연동 전략",
+    "subtitle": "개별 계약 대신 통합 결제 모듈을 쓰는 이유와 테스트 키 → PG 심사 절차",
+    "sources": [
+      "https://docs.tosspayments.com/guides/payment-widget/integration",
+      "https://developers.portone.io"
+    ]
+  },
+  {
+    "number": 29,
+    "id": "guide-payment-confirm",
+    "kind": "content",
+    "title": "따라하기: 결제 신뢰 경계와 서버 최종 승인 흐름",
+    "subtitle": "클라이언트 성공 주소를 믿지 않고 서버에서 금액을 대조해 확정하는 4단계",
+    "sources": [
+      "https://docs.tosspayments.com/guides/payment-widget/integration",
+      "https://developers.portone.io"
+    ]
+  },
+  {
+    "number": 30,
+    "id": "guide-payment-webhook",
+    "kind": "content",
+    "title": "따라하기: 결제 웹훅 서명 검증 · 멱등성 · 환불",
+    "subtitle": "가상계좌·비동기 결제 확정과 중복 전송 방지를 위한 백엔드 웹훅 구현",
+    "sources": [
+      "https://docs.tosspayments.com/guides/webhook/integration",
+      "https://developers.portone.io",
+      "https://docs.stripe.com/webhooks/best-practices"
+    ]
+  }
+]

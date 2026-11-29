@@ -1,0 +1,57 @@
+/* Week 11 layout and density tuning for bilingual presentation, print, and mobile. */
+.wd-lesson-body { gap: 2rem; margin-top: 1.2rem; }
+.wd-lesson-block { display: grid; gap: 1rem; align-content: start; }
+.wd-lesson-concepts { font-size: .98rem; line-height: 1.58; }
+.wd-lesson-concepts li { font-size: .9rem; line-height: 1.58; }
+.wd-lesson-concepts > div + div { margin-top: 1.15rem; }
+.wd-lesson-concepts--bulleted li + li { margin-top: .38rem; }
+.wd-lesson-concepts--bulleted dd { margin-top: .4rem; margin-left: .25rem; }
+.wd-lesson-body--single > .wd-lesson-block > .wd-lesson-concepts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 2rem;
+}
+.wd-lesson-body--single > .wd-lesson-block > .wd-lesson-concepts > div + div { margin-top: 0; }
+.wd-lesson-body--single > .wd-lesson-block > .wd-lesson-concepts > div:only-child { grid-column: 1 / -1; }
+.wd-lesson-body--visual { grid-template-columns: minmax(0,1.02fr) minmax(0,1.18fr); }
+.wd-lesson-body .w11-flow { margin-top: 0; }
+.wd-lesson-body .w11-resource-note,
+.wd-lesson-body .w11-caption { margin-top: .45rem !important; }
+.wd-lesson-block > .wd-lesson-code-label { margin-bottom: -.65rem !important; }
+.wd-lesson-block > pre + .wd-lesson-code-label { margin-top: .15rem !important; }
+.wd-lesson-body .wd-lesson-table th,
+.wd-lesson-body .wd-lesson-table td { padding: .5rem .7rem; }
+
+/* Vertical steps in visual columns preserve chronological reading beside prose. */
+.wd-lesson-body--visual .w11-flow ol { grid-template-columns: 1fr; gap: .6rem; }
+.wd-lesson-body--visual .w11-flow li {
+  border-top: 0;
+  border-left: 3px solid #47725b;
+  padding: .5rem .5rem .5rem 2.3rem;
+}
+.wd-lesson-body--visual .w11-flow li::before { position: absolute; left: .5rem; top: .65rem; }
+.wd-lesson-body--visual .w11-flow li + li::after { display: none; }
+.wd-lesson-body--visual .w11-flow li p { margin-top: .3rem; }
+
+/* Sequence sizing inside lesson columns. */
+.wd-lesson-body .w11-sequence .w11-actor { font-size: .8rem; }
+.wd-lesson-body .w11-sequence .w11-message-text { font-size: .78rem; }
+.wd-lesson-body .w11-messages > li { height: auto; padding-bottom: .4rem; }
+.wd-lesson-body .w11-message { position: relative; height: auto; min-height: 1.75rem; padding-bottom: .3rem; }
+.wd-lesson-body .w11-local { position: relative; line-height: 1.35; }
+.wd-lesson-body .w11-local[style*="right:0"] { margin-left: auto; }
+.wd-lesson-body--visual .w11-branch-children { gap: 1rem; }
+
+@media screen and (max-width:767px) {
+  .wd-lesson-body,
+  .wd-lesson-body--single > .wd-lesson-block > .wd-lesson-concepts { grid-template-columns: 1fr; }
+  .wd-lesson-body { gap: 1.6rem; }
+  .wd-lesson-concepts { font-size: 1.02rem; }
+  .wd-lesson-concepts li { font-size: .98rem; }
+  .wd-lesson-body--single > .wd-lesson-block > .wd-lesson-concepts { gap: 1.2rem; }
+  .wd-lesson-body .w11-message-text, .wd-lesson-body .w11-local { font-size: .96rem; }
+  .wd-lesson-body .w11-message, .wd-lesson-body .w11-local { position: static; min-height: 0; }
+  .wd-lesson-body .w11-messages > li, .wd-lesson-body .w11-message { height: auto; }
+  .wd-lesson-body .wd-lesson-table { font-size: .8rem; }
+  .wd-lesson-body .wd-lesson-table :is(th,td) { padding: .5rem .3rem; }
+}
