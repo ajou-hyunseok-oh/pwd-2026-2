@@ -29,6 +29,7 @@ function publishLectureAsset(source) {
   const relative = path.relative(path.join(repoRoot, 'lectures'), source);
   const segments = relative.split(path.sep);
   const name = path.basename(source);
+  if (segments[0] === '11' && segments[1] === 'chapter-03-titles') return false;
   if (segments.some((part) => ['node_modules', '__pycache__', 'scripts', 'final-review', 'practice-review'].includes(part))) return false;
   if (/\.(?:pyc|trace\.json)$/i.test(name)) return false;
   if (/\.md$/i.test(name) && !(segments[1] === 'examples' && name === 'README.md')) return false;

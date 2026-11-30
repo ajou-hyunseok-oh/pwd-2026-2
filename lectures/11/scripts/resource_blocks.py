@@ -1,8 +1,25 @@
 """Editable diagram, flow chart, sequence diagram, and note renderers for Week 11."""
 
+from html import escape
+from pathlib import Path
+
 
 def render_resource(item, key, tr):
     kind = item['kind']
+
+    if kind == 'resource-registrars':
+        head = ''.join(tr(f'{key}_h{i}', cell, 'th', attrs=' scope="col"')
+                       for i, cell in enumerate(item['head']))
+        rows = []
+        for i, (name, logo, url, detail) in enumerate(item['rows']):
+            assert (Path(__file__).resolve().parents[1] / logo).is_file(), logo
+            label = tr(f'{key}_{i}_name', name, 'span')
+            link = (f'<a class="w11-registrar-link" href="{escape(url, quote=True)}">'
+                    f'<img src="{escape(logo, quote=True)}" alt="">{label}</a>')
+            description = tr(f'{key}_{i}_detail', detail, 'td')
+            rows.append(f'<tr><th scope="row">{link}</th>{description}</tr>')
+        return ('<table class="wd-lesson-table w11-registrars"><thead><tr>' + head +
+                '</tr></thead><tbody>' + ''.join(rows) + '</tbody></table>')
     if kind == 'resource-row':
         parts = ['<div class="w11-resource-row">']
         for i, column in enumerate(item['columns']):
@@ -13,6 +30,12 @@ def render_resource(item, key, tr):
                 parts.append(markup)
             parts.append('</div>')
         return '\n'.join(parts + ['</div>'])
+
+    if kind == 'resource-link':
+        href = escape(item['url'], quote=True)
+        link = tr(key + '_link', item['label'], 'a', attrs=f' href="{href}"')
+        detail = tr(key + '_detail', item['detail'], 'p')
+        return f'<div class="w11-resource-link">{link}{detail}</div>'
 
     if kind == 'resource-note':
         return tr(key, item['text'], 'p', 'w11-caption w11-resource-note')

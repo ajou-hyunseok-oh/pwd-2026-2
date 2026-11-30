@@ -21,6 +21,36 @@
 .wd-lesson-block > pre + .wd-lesson-code-label { margin-top: .15rem !important; }
 .wd-lesson-body .wd-lesson-table th,
 .wd-lesson-body .wd-lesson-table td { padding: .5rem .7rem; }
+.w11-registrars thead th:first-child { width: 40%; }
+[data-wd-concept="domain-registration-trends"] thead th:first-child { width: 18%; }
+[data-wd-concept="domain-registration-trends"] thead th:last-child { width: 62%; }
+[data-wd-concept="domain-registration-trends"] .wd-lesson-table :is(th, td) {
+  padding-block: .35rem;
+}
+.w11-registrar-link {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  color: #275839;
+  text-underline-offset: .16em;
+}
+.w11-registrar-link img {
+  width: 100%;
+  height: 1.65rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.w11-resource-link a {
+  color: #275839;
+  font-weight: 700;
+  text-underline-offset: .16em;
+}
+.w11-resource-link p {
+  margin-top: .3rem !important;
+  font-size: .8rem;
+  line-height: 1.45;
+}
 
 /* Vertical steps in visual columns preserve chronological reading beside prose. */
 .wd-lesson-body--visual .w11-flow ol { grid-template-columns: 1fr; gap: .6rem; }
@@ -54,4 +84,6 @@
   .wd-lesson-body .w11-messages > li, .wd-lesson-body .w11-message { height: auto; }
   .wd-lesson-body .wd-lesson-table { font-size: .8rem; }
   .wd-lesson-body .wd-lesson-table :is(th,td) { padding: .5rem .3rem; }
+  .w11-registrar-link { grid-template-columns: minmax(0,1fr); gap: .2rem; }
+  .w11-registrar-link img { width: min(100%, 6rem); }
 }

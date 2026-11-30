@@ -1,15 +1,21 @@
 # Chapter 04 자료 수집·정리: 웹 서비스 수익화 (구글 웹광고 · 간편/카드 결제)
 
 조사 기준일: **2026년 11월**  
-핵심 방향: 2026년 현재 웹 서비스에 광고(Google AdSense · Kakao AdFit)를 붙여 트래픽으로 수익을 내는 방법과, **카카오페이 · 네이버페이 · 신용카드**(및 글로벌 결제)를 **토스페이먼츠 결제위젯 / 포트원 V2** 같은 통합 모듈로 간편하게 연결하고 서버에서 안전하게 검증하는 실무 기준을 정리한다.
+**강의 반영 방향 (2026-11-30 개정)**: 슬라이드는 입문 수준으로 수익화의 필요성·광고와 결제의 구조·도입할 서비스와 시작 단계를 다룬다. 아래 3장의 구현 세부(코드·API·수수료 수치)는 조사 기록이며 슬라이드 본문에 두지 않는다. 현재 슬라이드 구성은 [설계서의 Chapter 04 개정 설계](slide-design.md#chapter-04-개정-설계)를 따른다.  
+조사 당시 핵심 방향: 2026년 현재 웹 서비스에 광고(Google AdSense · Kakao AdFit)를 붙여 트래픽으로 수익을 내는 방법과, **카카오페이 · 네이버페이 · 신용카드**(및 글로벌 결제)를 **토스페이먼츠 결제위젯 / 포트원 V2** 같은 통합 모듈로 간편하게 연결하고 서버에서 안전하게 검증하는 실무 기준을 정리한다.
 
 ---
 
 ## 1. 챕터 강의 목표
 
-- 웹 서비스의 대표 수익화 방식(**웹 광고 · 간편/카드 직접 결제 · 스폰서십/MoR**)의 구조와 트래픽·운영 조건을 비교한다.
-- **Google AdSense**를 React SPA에 연결할 때 필요한 승인 요건, `public/ads.txt`, **CLS(레이아웃 이동) 방지**, 무효 트래픽(IVT) 정책을 익힌다.
-- **카카오페이 · 네이버페이 · 신용카드**(· 애플페이) 결제를 개별 PG 각각 구현하지 않고 **토스페이먼츠 결제위젯**이나 **포트원 V2**로 한 번에 연결하는 방법과, **서버 금액 검증 · Raw Body 웹훅 서명 · 멱등성 · PG 심사 절차**를 이해한다.
+2026-11-30 개정 기준(입문 수준):
+
+- 서비스 운영 비용이 이용자와 함께 늘어나는 구조와 수익화의 필요성을 설명한다.
+- 광고(광고주가 비용을 냄)와 결제(사용자가 비용을 냄)의 차이, 광고 네트워크·노출과 클릭, PG의 역할을 설명한다.
+- 광고 게재 정책(무효 트래픽·레이아웃 이동)과 결제 금액을 서버에서 확인해야 하는 이유를 인식한다.
+- Google AdSense·Kakao AdFit·토스페이먼츠·포트원·Stripe·Paddle의 공식 시작 문서에서 자기 프로젝트의 첫 단계를 찾는다.
+
+조사 당시 목표(구현 세부 포함)는 아래 3장의 조사 기록으로 보존한다.
 
 ---
 
@@ -18,7 +24,8 @@
 - **2주차**: Core Web Vitals의 **CLS(Cumulative Layout Shift)** 개념
 - **8주차**: DB 트랜잭션(전부 반영/취소) 및 중복 요청(Idempotency) 처리 원리
 - **10주차**: 서버 비밀키 격리, 클라이언트 요청 변조(프록시/파라미터 조작) 방어
-- **11주차 1~2장**: 커스텀 루트 도메인(`ads.txt` 및 웹훅 HTTPS URL 전제) · 동의 배너/개인정보 처리방침 · GA4 성과 측정
+- **11주차 1~2장**: 커스텀 루트 도메인(`ads.txt` 및 웹훅 HTTPS URL 전제) · GA4 방문 분석. 동의 배너와 개인정보 처리방침은 1·2장 본문에서 다루지 않으므로 4장에서는 준비할 페이지로만 언급
+- **11주차 3장**: AI API 사용량과 비용 → 4장 도입의 운영 비용
 
 ---
 
@@ -78,6 +85,8 @@
 
 ## 4. 슬라이드 제작용 자료 수집 체크리스트
 
+조사 당시의 제작 계획. 2026-11-30 개정으로 코드 예시와 수수료 비교표는 슬라이드에서 제외했다.
+
 - [ ] 2026년 웹 수익화 3대 모델 비교표 (AdSense/AdFit vs 토스/포트원 vs Stripe/MoR)
 - [ ] `public/ads.txt` 예시 + React SPA 광고 슬롯 `minHeight` CLS 방어 코드
 - [ ] 토스페이먼츠 결제위젯 v2 vs 포트원 V2(`channelKey`) vs Stripe 선택 기준표 & PG 심사 체크리스트
@@ -86,7 +95,19 @@
 
 ---
 
-## 5. 참고 출처
+## 5. 공식 문서 확인 기록 (2026-11-30)
+
+- 토스페이먼츠: 이메일로 개발자센터 가입. 신청 전에는 체험 상점의 일부 테스트 키와 문서용 테스트 키만 확인 가능하며, 주문서형(결제위젯)·결제창형 연동 키는 전자결제 신청 이후 확인. 가상계좌는 계약 후 발급되는 테스트 키로만 시험 가능. https://docs.tosspayments.com/reference/using-api/api-keys
+- 토스페이먼츠: 결제 요청 후 10분 안에 승인 API를 호출해야 하며, 지나면 결제 데이터가 유실되어 승인 불가. https://docs.tosspayments.com/guides/v2/payment-widget/integration
+- 토스페이먼츠: 모든 웹훅 이벤트에 `tosspayments-webhook-signature` 서명 헤더가 있음. 결제 웹훅은 서명 검증 후에도 결제 조회 API로 금액·상태를 다시 확인. 10초 안에 200 응답, 실패 시 최대 7회(최초 전송 후 3일 19시간) 재전송. https://docs.tosspayments.com/guides/v2/webhook · https://docs.tosspayments.com/reference/using-api/webhook-events
+- 포트원 V2: 브라우저 SDK `requestPayment`로 결제 후 서버에서 결제 조회 API로 검증("결제 검증 필수"). https://developers.portone.io/opi/ko/integration/start/v2/checkout?v=v2
+- Google AdSense: ads.txt는 필수가 아닌 강력 권장 항목. 신청 자격 요건의 연령 기준은 한국어(만 19세)와 영어(18세) 페이지가 다르므로 슬라이드에 두지 않음. https://support.google.com/adsense/answer/9724?hl=ko · https://support.google.com/adsense/answer/12171612?hl=ko
+- Kakao AdFit: 서비스 이용에는 회사의 사전 승인 또는 초대가 필요. https://adfit.kakao.com/ · https://kakaobusiness.gitbook.io/main/partner/adfit
+- Stripe: 가입 지원 국가 목록에 한국 없음. https://stripe.com/global
+- Paddle: 판매의 법적 주체(merchant of record)로 세금 징수·환불·지불 거절을 처리. https://developer.paddle.com/get-started/how-paddle-works
+- 미확인: 3-1의 수수료·지급 기준 금액, PG 심사 기간. 강의 전 각 서비스의 요금·정산 안내에서 확인.
+
+## 6. 참고 출처
 
 - Google AdSense 고객센터 (`ads.txt`, Auto Ads, CLS, 프로그램 정책): https://support.google.com/adsense
 - Toss Payments 개발자센터 (결제위젯 · `/v1/payments/confirm` · `/cancel` · 웹훅 · 테스트/심사): https://docs.tosspayments.com · https://docs.tosspayments.com/guides/payment-widget/integration · https://docs.tosspayments.com/guides/webhook/integration

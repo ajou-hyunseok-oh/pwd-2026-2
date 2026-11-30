@@ -33,7 +33,7 @@ def steps_block(*items):
     return dict(kind='steps', items=[dict(title=t, body=b) for t, b in items])
 
 
-def figure_block(src, alt, caption):
+def figure_block(src, alt, caption=None):
     return dict(kind='figure', src=src, alt=alt, caption=caption)
 
 
@@ -89,7 +89,7 @@ def row_block(*columns):
     return dict(kind='resource-row', columns=list(columns))
 
 
-def slide(ident, title, lead, layout, columns, *, sources=None, note=''):
+def slide(ident, title, lead, layout, columns, *, intro=None, sources=None, note=''):
     return dict(
         id=ident,
         kind='content',
@@ -97,6 +97,7 @@ def slide(ident, title, lead, layout, columns, *, sources=None, note=''):
         lead=lead,
         layout=layout,
         columns=columns,
+        intro=intro,
         sources=sources or [],
         note=note,
     )

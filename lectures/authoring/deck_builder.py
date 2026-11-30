@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 
-def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=()):
+def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), cover_title=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
@@ -61,21 +61,30 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=()):
             assert (root / item['src']).is_file(), item['src']
             alt_key = key + '_alt'
             messages['ko'][alt_key], messages['en'][alt_key] = item['alt']
+            caption = tr(key + '_caption', item['caption'], 'figcaption') if item.get('caption') else ''
             return ('<figure class="wd-lesson-figure"><img src="' + src + '" alt="' + html.escape(item['alt'][0], quote=True) + '" data-wd-i18n-alt="' + alt_key + '">' +
-                    tr(key + '_caption', item['caption'], 'figcaption') + '</figure>')
+                    caption + '</figure>')
         if render_extra is not None:
             rendered = render_extra(item, key, tr)
             if rendered is not None:
                 return rendered
         raise ValueError(f'Unknown block kind: {kind}')
 
-    title = (f'실전 웹서비스개발 – {week}주차', f'Practical Web Service Development – Week {week}')
-    sections = ['<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="weekly" role="region">\n<div class="wd-lesson-cover__content">' +
-                tr('cover_eyebrow', ('2026학년도 2학기 실전웹서비스개발', 'Practical Web Service Development · Fall 2026'), cls='wd-lesson-cover__eyebrow') +
-                tr('cover_title', title, 'h1', 'wd-lesson-title') +
-                tr('cover_subtitle', subtitle, cls='wd-lesson-cover__subtitle') +
-                f'</div><p class="wd-lesson-source">LECTURE {week:02}</p></section>']
-    slide_map = [dict(number=1, id='cover', kind='cover', title=title[0], subtitle=subtitle[0])]
+    sections = []
+    slide_map = []
+    title = cover_title or (f'실전 웹서비스개발 – {week}주차', f'Practical Web Service Development – Week {week}')
+    cover_variant = 'topic' if cover_title else 'weekly'
+    eyebrow = '' if cover_title else tr(
+        'cover_eyebrow',
+        ('2026학년도 2학기 실전웹서비스개발', 'Practical Web Service Development · Fall 2026'),
+        cls='wd-lesson-cover__eyebrow',
+    )
+    sections.append(f'<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="{cover_variant}" role="region">\n<div class="wd-lesson-cover__content">' +
+                    eyebrow +
+                    tr('cover_title', title, 'h1', 'wd-lesson-title') +
+                    tr('cover_subtitle', subtitle, cls='wd-lesson-cover__subtitle') +
+                    f'</div><p class="wd-lesson-source">LECTURE {week:02}</p></section>')
+    slide_map.append(dict(number=1, id='cover', kind='cover', title=title[0], subtitle=subtitle[0]))
     ids = {'cover'}
     chapter = 0
     for number, slide in enumerate(slides, 2):
@@ -101,6 +110,9 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=()):
             columns = slide['columns']
             assert len(columns) == (1 if layout == 'single' else 2), ident
             parts.append(f'<div class="wd-lesson-body wd-lesson-body--{layout}">')
+            if slide.get('intro'):
+                parts.append('<div class="wd-lesson-block wd-lesson-intro">' +
+                             block(slide['intro'], f'{key}_intro') + '</div>')
             for i, column in enumerate(columns):
                 parts.append('<div class="wd-lesson-block">' + '\n'.join(block(item, f'{key}_b{i}_{j}') for j, item in enumerate(column)) + '</div>')
             parts.append('</div>')
@@ -109,7 +121,8 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=()):
         sections.append('\n'.join(parts + ['</section>']))
         slide_map.append(dict(number=number, id=ident, kind=kind, title=slide['title'][0], subtitle=slide.get('lead', ('', ''))[0], sources=slide.get('sources', [])))
 
-    page_title = (f'{week:02} | {subtitle[0]}', f'{week:02} | {subtitle[1]}')
+    page_subject = cover_title or subtitle
+    page_title = (f'{week:02} | {page_subject[0]}', f'{week:02} | {page_subject[1]}')
     for key in ('page_title', 'ui_deck_label', 'lecture_title'):
         messages['ko'][key], messages['en'][key] = page_title
     package = relative(repository / 'packages/web-deck')

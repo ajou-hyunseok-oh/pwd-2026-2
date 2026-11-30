@@ -11,6 +11,7 @@
 .wd-lesson-body--visual { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
 .wd-lesson-body--single { grid-template-columns: 1fr; }
 .wd-lesson-block { min-width: 0; }
+.wd-lesson-intro { grid-column: 1 / -1; }
 .wd-lesson-concepts { margin: 0; font-size: .94rem; line-height: 1.55; word-break: keep-all; }
 .wd-lesson-concepts > div + div { margin-top: 1.05rem; }
 .wd-lesson-concepts dt { font-weight: 750; color: #263e30; }

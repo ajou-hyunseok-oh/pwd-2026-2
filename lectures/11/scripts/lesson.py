@@ -1,4 +1,4 @@
-"""Week 11 lecture source combining all 4 chapters (23 content slides + 4 chapter covers)."""
+"""Week 11 lecture source combining all 4 chapters (33 content slides + 4 chapter covers)."""
 
 from chapters import CHAPTER_SLIDES, SUBTITLE, WEEK
 from ch01_domain import SLIDES as CH01

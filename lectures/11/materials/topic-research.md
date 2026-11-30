@@ -4,7 +4,7 @@
 목적: 11주차 4개 챕터별 상세 조사 문서(`ch01`~`ch04`)의 핵심 서비스·기술 선정 기준과 기존 1~10주차 선행 범위를 한눈에 대조하는 인덱스 문서입니다.
 
 - [Chapter 01 · 도메인 구입과 실서비스 연결](ch01-domain-connection.md)
-- [Chapter 02 · 검색 최적화(SEO·AEO·GEO)와 운영 지표 분석](ch02-search-and-analytics.md)
+- [Chapter 02 · 검색 노출과 방문 분석](ch02-search-and-analytics.md)
 - [Chapter 03 · AI 모델(OpenAI·Gemini) 서비스 연동](ch03-ai-service-integration.md)
 - [Chapter 04 · 웹 서비스 수익화: 구글 웹광고와 간편 결제](ch04-monetization-ads-payments.md)
 

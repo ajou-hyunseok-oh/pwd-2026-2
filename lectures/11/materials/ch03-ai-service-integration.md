@@ -1,91 +1,35 @@
-# Chapter 03 자료 수집·정리: AI 모델(OpenAI · Gemini) 서비스 연동
+# Chapter 03 · AI 모델 서비스 연동
 
-조사 기준일: **2026년 11월**  
-핵심 방향: 9~10주차의 'AI 코딩 에이전트(개발 도구)'와 구분해, **2026년 11월 현재 내 웹 서비스 기능으로 OpenAI · Google Gemini(· Claude)를 연동할 때 가장 대중화된 공식 SDK, Vercel AI SDK, 구조화 출력, SSE 스트리밍, Supabase `pgvector` RAG, 비용·안전 통제**를 정리한다.
+11주차 발표 슬라이드 17~29. 서비스에서 AI에 맡길 작업을 고르고, 선택한 제공사의 공식 예제로 시작하는 방법을 다룬다. 사례는 FoodMap의 맛집 제보 요약이다. 가상 제보와 예상 결과로 요청·응답 구조를 설명한다. [발표 덱](../index.html#/17) · [슬라이드 설계서](slide-design.md#chapter-03-개정-설계)
 
----
+## 첫 API 호출을 준비하는 순서
 
-## 1. 챕터 강의 목표
+1. **작업과 결과 정의** — 사용자가 보내는 데이터 한 건과 화면에 표시할 결과를 적는다. 예를 들어 ‘긴 제보를 한 문장으로 요약’에서는 제보 원문과 요약 문장이 한 쌍이다.
+2. **모델과 공식 예제 선택** — 지원하는 입력과 출력 형태가 작업에 맞는지 확인한다. 실제로 쓸 입력과 비슷한 샘플로 모델별 품질, 응답 시간, 사용 요금을 비교한다. [OpenAI 모델 선택](https://developers.openai.com/api/docs/guides/model-selection) · [Gemini 모델 목록](https://aistudio.google.com/docs/models)
+3. **서버 환경에서 확인** — API 접근과 요금 조건을 확인한다. 선택한 SDK의 안내에 따라 패키지, 환경변수, 모델 ID를 맞춘다. 가상 입력 한 건으로 응답을 확인한 뒤 서비스 서버의 요청 처리 코드에 연결한다. [OpenAI 개발자 시작 문서](https://developers.openai.com/api/docs/quickstart) · [Gemini API 시작 문서](https://aistudio.google.com/docs/get-started) · [Vercel AI SDK 제공사·모델](https://ai-sdk.dev/docs/foundations/providers-and-models)
 
-- 브라우저 직접 호출이 아닌 **백엔드 서버 경유 AI API 연동 구조**가 왜 필수인지 이해한다.
-- **OpenAI(`openai` SDK)**와 **Google Gemini(`@google/genai` SDK)**, 그리고 2026년 TypeScript/React 풀스택에서 널리 쓰이는 **Vercel AI SDK(`ai`)**를 이용해 서비스 기능을 구현하는 방법을 익힌다.
-- 실무 서비스에 필수인 **구조화 출력(Structured Outputs)**, **실시간 스트리밍(SSE)**, **Supabase `pgvector` RAG**, 그리고 **비용·지연(프롬프트 캐싱)·Rate Limit·출력 검증**을 설계할 수 있다.
+## 연동 전 확인할 사항
 
----
+| 항목 | 확인할 내용 |
+| --- | --- |
+| 요청 | 브라우저는 서비스 서버만 호출. 서버에서 사용자 권한과 전달할 데이터 범위를 확인. 제공사 키는 서버 환경에 보관. 모델이 할 일은 개발자 지시로, 처리할 원문은 입력으로 전달. |
+| 응답 | 한 문장은 텍스트로, 화면에서 각각 사용할 값은 항목별 형식으로 반환. 형식 검사와 원문에 근거한 결과인지의 확인을 별도 기준으로 적용. |
+| 실패 | 잘못된 입력과 외부 호출 오류를 구분. 화면에는 원문과 필요한 안내를 표시. 승인·게시 권한은 서비스 서버와 관리자에게 유지. |
+| 사용량 | 호출 횟수와 입력·출력 사용량을 확인. 사용량에 따라 입력 길이, 최대 출력 길이, 일정 시간 내 호출 횟수를 제한. |
 
-## 2. 선행 회차 연결
+[API 키 보관 지침](https://developers.openai.com/api/docs/guides/production-best-practices) · [Gemini API 키](https://aistudio.google.com/docs/api-key) · [OpenAI 구조화 출력](https://developers.openai.com/api/docs/guides/structured-outputs) · [OpenAI 요금표](https://developers.openai.com/api/docs/pricing) · [Gemini 요금표](https://aistudio.google.com/docs/pricing)
 
-- **7주차**: PostgreSQL · Supabase 및 임베딩/벡터 유사도 검색 개요
-- **8·10주차**: Express API 서버 구조, `.env` / `SERVER_SECRET` 비밀정보 격리, 간접 프롬프트 인젝션과 출력 검증(가상 AI 제보 요약기 위협 모델)
-- **9주차 · 10주차 리뷰**: 토큰·컨텍스트 윈도·도구 호출 원리 및 제공자별 모델 특성 비교
+## 프로젝트 요구에 따른 확장
 
----
+- **긴 응답을 생성하는 동안 첫 부분을 표시** — 스트리밍을 고려한다. 첫 부분이 보이는 시점과 전체 응답이 끝나는 시점을 구분한다. [OpenAI 스트리밍](https://developers.openai.com/api/docs/guides/streaming-responses) · [SSE 표준](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+- **서비스 자료를 바탕으로 답변** — 관련 자료를 조회한 뒤 질문과 함께 모델에 전달하는 검색 증강 생성(RAG)을 고려한다. 공개 여부나 사용자의 열람 권한을 검색 단계에서 확인한다. 문구가 달라도 의미가 가까운 자료를 찾는 데 벡터 검색과 Supabase pgvector를 활용할 수 있다. [Supabase 의미 검색](https://supabase.com/docs/guides/ai/semantic-search) · [Supabase 행 수준 보안](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- **반복되는 긴 입력의 비용 관리** — 실제 입력 길이와 사용량을 측정하고, 선택한 API의 캐시 적용 조건을 확인한다. [OpenAI 프롬프트 캐싱](https://developers.openai.com/api/docs/guides/prompt-caching) · [Gemini 컨텍스트 캐싱](https://aistudio.google.com/docs/caching)
 
-## 3. 2026년 현재 대중화된 서비스·기술 조사 결과
+이전 기술 조사 기록은 [11주차 통합 조사](topic-research.md)에 있다.
 
-### 3-1. 서버 경유 연동 원칙과 2026년 주요 모델 · SDK 생태계
-- **원칙**: React 클라이언트에서 AI API를 직접 호출하면 API 키가 노출되어 요금 탈취·무단 호출 위험 발생 → **Express 서버**가 사용자 인증·입력 검증·Rate Limit을 먼저 검사한 뒤 외부 AI API 호출.
-- **2026년 11월 3대 모델 및 공식 SDK**:
-  | 제공자 | 대표 모델 라인업 (2026-11 기준) | 공식 Node/TS SDK 및 핵심 API | 특징 |
-  | --- | --- | --- | --- |
-  | **OpenAI** | `GPT-6.2 Astra` / `Sol` 등 (경량·추론 티어 구분) | `openai` → **`client.responses.create()`** | 기존 Chat Completions에서 Responses API로 전환; 서버 상태(`previous_response_id`)·내장 도구·엄격한 JSON 스키마 지원 |
-  | **Google Gemini** | `Gemini 4 Carbon` / `Neon` / `Argon` 등 | **`@google/genai`** → **`ai.models.generateContent()`** | 1M+ 대용량 컨텍스트, 네이티브 멀티모달(이미지·오디오·영상), 명시적 Context Caching |
-  | **Anthropic Claude** | `Claude Fable 5.2` · `Opus 5.5` · `Sonnet 5.5` | `@anthropic-ai/sdk` → `client.messages.create()` | 클라이언트(우리 서버) 주도 도구 루프, 지시 준수·코딩·추론 투명성 강점 |
+## RAG 첫 구현 · 화면 28
 
-- **풀스택 웹 개발의 대중적 통합 추상화 — Vercel AI SDK (`ai`)**:
-  - `@ai-sdk/openai`, `@ai-sdk/google`, `@ai-sdk/anthropic`, `@ai-sdk/react` 조합으로 **단일 코드(`generateText`, `streamText`, `Output.object`)** 에서 모델 제공자만 교체 가능해 2025~2026년 TypeScript/Node/React 웹 개발에서 가장 널리 사용됨.
-
-### 3-2. OpenAI & Gemini 기본 연동 및 구조화 출력(Structured Outputs)
-- **왜 구조화 출력이 핵심인가**: 자연어 응답에 설명 문구나 마크다운 코드펜스가 섞이면 `JSON.parse()`가 실패해 UI가 깨짐 → **토큰 샘플링 단계에서 JSON Schema 준수를 강제**하는 방식이 표준.
-- **구현 방식 비교**:
-  1. **OpenAI (`openai` SDK — Responses API)**:
-     `client.responses.create({ model, input, text: { format: zodResponseFormat(Schema, 'name') } })` (`strict: true`, `additionalProperties: false` 자동 처리)
-  2. **Google Gemini (`@google/genai` SDK)**:
-     `ai.models.generateContent({ model, contents, config: { responseMimeType: 'application/json', responseSchema: { type: Type.OBJECT, ... } } })`
-  3. **Vercel AI SDK (`ai` + `zod`)**:
-     `generateText({ model: google(...) 또는 openai(...), instructions, prompt, output: Output.object({ schema }) })`
-- **필수 방어**: 모델 응답 파싱 후에도 서버에서 Zod 검증 및 비즈니스 규칙(예: 허용된 카테고리 목록) 재확인 + 실패 시 폴백 처리.
-
-### 3-3. 실시간 스트리밍(SSE)과 비동기 처리
-- **Server-Sent Events (SSE)**:
-  - 긴 응답을 한 번에 기다리지 않고 생성되는 토큰을 즉시 클라이언트에 전달해 **첫 토큰 지연(TTFT)** 체감 단축.
-  - OpenAI Responses API (`stream: true`, `response.output_text.delta` 이벤트) / Gemini (`ai.models.generateContentStream`, `chunk.text` 순회) / Vercel AI SDK (`streamText`, `partialObjectStream`).
-  - 구조화 JSON을 스트리밍할 때는 조각을 누적한 뒤 스트림 완료 시점에 `JSON.parse()` 수행.
-- **비동기 작업 분리**: 수십 초 이상 걸리는 대량 분석·배치는 HTTP 요청을 붙잡지 않고 작업 큐로 넘긴 뒤 상태 조회/알림으로 처리.
-
-### 3-4. 서비스 데이터 기반 답변: RAG와 Supabase `pgvector`
-- **2026년 가장 대중적인 RAG 아키텍처**: 별도 전용 벡터 DB(Pinecone 등)를 추가 운영하기 전에, 기존 서비스 DB인 **Supabase(PostgreSQL)의 `pgvector` 확장**을 활용하는 패턴이 주류.
-- **동작 흐름**:
-  1. **적재(Ingestion)**: 맛집 소개·메뉴·리뷰 텍스트를 임베딩 모델(`text-embedding-3-small` Matryoshka 차원 축소 또는 Gemini Embeddings)로 벡터 변환 후 Postgres 테이블에 저장(**HNSW 인덱스**).
-  2. **검색(Retrieval)**: 사용자 질문을 임베딩해 코사인 유사도(`<=>`) + Postgres 전문 검색(`to_tsvector`) 하이브리드 검색 + **RLS(행 수준 보안)** 로 권한에 맞는 행만 추출.
-  3. **생성(Generation)**: 검색된 근거 문서를 시스템/컨텍스트 프롬프트에 주입하고 모델이 출처와 함께 답변 생성.
-
-### 3-5. 운영 시 필수 통제: 비용 · 지연 · 보안
-- **비용·지연 최적화**:
-  - **프롬프트 캐싱 (최대 85~90% 입력 비용 절감)**: OpenAI(접두사 자동 캐싱) / Anthropic(`cache_control: { type: 'ephemeral' }` 명시) / Gemini(서버 측 Context Caching 리소스 등록)
-  - **모델 티어 라우팅**: 단순 분류·태깅·요약은 `Sol`/`Neon`/`Sonnet` 같은 실속·고속 모델, 고난도 분석만 최상위 모델 사용
-  - `max_output_tokens` 상한 및 요청 타임아웃(`AbortController`) 설정
-- **남용 방지 및 보안 (10주차 연계)**:
-  - `express-rate-limit` + 로그인 사용자별 일일/분당 호출 쿼터 제한
-  - 사용자 입력(맛집 제보·리뷰 등)을 시스템 지시와 분리해 간접 프롬프트 인젝션 차단
-  - AI 생성 결과는 React 텍스트 노드로 안전 출력(XSS 방지) 및 SQL 매개변수화 유지
-
----
-
-## 4. 슬라이드 제작용 자료 수집 체크리스트
-
-- [ ] 브라우저 직접 호출 vs Express AI 프록시 시퀀스 다이어그램
-- [ ] OpenAI Responses API(`openai`) vs Gemini SDK(`@google/genai`) vs Vercel AI SDK(`ai`) 코드 비교
-- [ ] Structured Outputs(`zodResponseFormat` / `responseSchema` / `Output.object`) 실행 예시
-- [ ] Express SSE 스트리밍 흐름 도식 & 부분 청크 누적 파싱 주의사항
-- [ ] Supabase `pgvector` 하이브리드 검색 + RAG 흐름 도식 및 프롬프트 캐싱·비용 통제 표
-
----
-
-## 5. 참고 출처
-
-- OpenAI Platform Docs (Responses API, Structured Outputs, Prompt Caching): https://platform.openai.com/docs/
-- Google Gemini API Docs (`@google/genai` SDK, Structured Outputs, Streaming, Context Caching): https://ai.google.dev/gemini-api/docs
-- Vercel AI SDK Docs (`generateText`, `streamText`, `Output.object`): https://ai-sdk.dev/docs
-- Supabase `pgvector` & Hybrid Search Docs: https://supabase.com/docs/guides/ai
-- Anthropic Messages API & Prompt Caching: https://docs.anthropic.com/
+1. 공개 식당 정보와 승인된 제보에서 답변에 필요한 필드를 정한다. FoodMap 예시는 식당 ID, 위치, 혼밥 태그, 제보 문장을 사용한다.
+2. 화면에서 선택한 지역과 태그로 서버에서 SQL 조회를 수행한다. 결과가 비면 안내 응답으로 종료한다. 조회된 기록이 있으면 질문과 함께 모델에 전달한다. 서버는 조회한 식당 ID로 상세 링크를 만든다. [PostgreSQL의 테이블 조회](https://www.postgresql.org/docs/current/tutorial-select.html) · [Supabase RAG 권한 설정](https://supabase.com/docs/guides/ai/rag-with-permissions)
+3. 관련 공개 자료를 찾았는지와 모델이 그 자료에 맞게 답했는지를 따로 확인한다. 일치하는 공개 자료가 없는 경우와 비공개 자료만 일치하는 경우에도 안내 응답이 나오는지 시험한다.
+4. 조건 필터나 키워드로 자유 문장의 의미를 충분히 찾기 어려울 때 벡터 검색을 고려한다. 긴 문서는 문단별로 나누고, 질문과 자료에 같은 임베딩 모델을 사용한다. 원문 수정이나 삭제를 검색용 자료에도 반영한다. [Supabase 의미 검색](https://supabase.com/docs/guides/ai/semantic-search) · [임베딩 갱신](https://supabase.com/docs/guides/ai/automatic-embeddings)
