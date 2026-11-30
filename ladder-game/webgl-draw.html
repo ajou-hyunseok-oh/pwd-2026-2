@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D WebGL 마블 서바이벌 드롭 | 발표 순서 추첨</title>
+  <link rel="stylesheet" href="webgl-draw.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left/Main 3D WebGL Arena Stage -->
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="webglCanvas" aria-label="3D 마블 서바이벌 드롭 WebGL 캔버스"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+
+      <div class="letterbox-bar top"></div>
+      <div class="letterbox-bar bottom"></div>
+
+      <!-- Top Floating HUD -->
+      <header class="stage-hud-top">
+        <div class="brand-pill">
+          <div class="brand-eyebrow"><span class="live-dot"></span>WEBGL 3D MARBLE DROP</div>
+          <h1 class="brand-title">발표 슬롯 서바이벌 추첨</h1>
+          <div class="pool-meta">남은 학생 <strong id="remainingCount">36</strong>명 · 배정 <strong id="assignedCount">0</strong>/36</div>
+        </div>
+
+        <div class="target-slot-card day1" id="targetSlotCard">
+          <div class="target-slot-top">
+            <span class="slot-day-badge" id="targetDayBadge">DAY 1 · 12월 7일 (월)</span>
+            <span class="special-tag hidden" id="targetSpecialTag">🔥 오프닝 발표자</span>
+          </div>
+          <div class="target-slot-main" id="targetSlotMain">#01 · 16:30 – 16:40</div>
+          <div class="target-slot-sub" id="targetSlotSub">추첨 버튼을 눌러 3D 마블을 낙하시키세요</div>
+        </div>
+
+        <div class="telemetry-pill">
+          <div class="telemetry-title">
+            <span>실시간 선두 구슬 TOP 3</span>
+            <span id="stageStateLabel">대기중</span>
+          </div>
+          <div class="contender-list" id="contenderList">
+            <div class="contender-row"><span class="contender-dot" style="background:#60a5fa;color:#60a5fa"></span><span class="contender-name">낙하 대기 중...</span><span class="contender-pct">—</span></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bullet Time Badge -->
+      <div class="bullet-badge" id="bulletBadge">⚡ SLOW MOTION · 결정의 순간</div>
+
+      <!-- Winner Reveal Card -->
+      <section class="winner-overlay" id="winnerOverlay" aria-live="polite">
+        <div class="winner-head">
+          <span class="winner-slot-pill" id="winnerSlotPill">DAY 1 · #01 (16:30 – 16:40)</span>
+          <span class="winner-sync-note">✓ 시간표 자동 반영 완료</span>
+        </div>
+        <div class="winner-body">
+          <div class="winner-orb-badge" id="winnerOrbBadge">김</div>
+          <div class="winner-info">
+            <div class="winner-name" id="winnerName">김민준</div>
+            <div class="winner-id" id="winnerId">202120412 · 발표 슬롯 확정</div>
+          </div>
+        </div>
+        <div class="winner-actions">
+          <button type="button" class="btn btn-hero" id="nextRoundBtn">다음 1명 추첨 준비 (Space)</button>
+          <button type="button" class="btn" id="redrawSlotBtn">이 슬롯 다시 뽑기</button>
+          <button type="button" class="btn btn-teal" id="winnerOpenScheduleBtn" style="display:none;">📋 발표 시간표에서 전체 결과 보기</button>
+        </div>
+      </section>
+
+      <div class="hint-chip">마우스 드래그: 3D 카메라 회전 · Space: 추첨 시작 / 다음 라운드</div>
+
+      <!-- Bottom Broadcast Control Dock -->
+      <div class="stage-dock">
+        <div class="dock-group">
+          <button type="button" class="btn btn-hero" id="drawBtn">🎯 1명 추첨 시작 (Space)</button>
+          <button type="button" class="btn" id="instantFinishBtn" style="display:none;">⚡ 즉시 확정</button>
+          <button type="button" class="btn" id="autoRunBtn" title="한 명씩 자동으로 연속 추첨합니다">연속 진행: OFF</button>
+        </div>
+
+        <div class="dock-group">
+          <div class="seg-control" id="orderModeGroup" role="group" aria-label="슬롯 선택 모드">
+            <button type="button" class="seg-btn active" data-order="mystery">미스터리 슬롯</button>
+            <button type="button" class="seg-btn" data-order="sequential">순차 (1→36)</button>
+          </div>
+
+          <div class="seg-control" id="speedModeGroup" role="group" aria-label="추첨 속도">
+            <button type="button" class="seg-btn" data-speed="dramatic">드라마틱</button>
+            <button type="button" class="seg-btn active" data-speed="normal">표준</button>
+            <button type="button" class="seg-btn" data-speed="turbo">쾌속</button>
+          </div>
+        </div>
+
+        <div class="dock-group">
+          <button type="button" class="btn" id="soundBtn">🔊 사운드 ON</button>
+          <button type="button" class="btn" id="undoBtn" disabled>↩ 되돌리기</button>
+          <button type="button" class="btn" id="rosterBtn">👥 명단 (36명)</button>
+          <button type="button" class="btn btn-danger" id="resetAllBtn">초기화</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Live 36-Slot Schedule Panel -->
+    <aside class="side-panel">
+      <div class="side-header">
+        <div class="side-title-row">
+          <h2 class="side-title">실시간 발표 슬롯 보드</h2>
+          <button type="button" class="btn" id="openScheduleTopBtn" style="padding:5px 10px;font-size:11.5px;">📋 시간표 열기</button>
+        </div>
+
+        <div class="side-stats">
+          <div class="day-stat-chip day1" id="chipDay1">
+            <span>12/7 (월)</span>
+            <strong id="countDay1">0/18</strong>
+          </div>
+          <div class="day-stat-chip day2" id="chipDay2">
+            <span>12/14 (월)</span>
+            <strong id="countDay2">0/18</strong>
+          </div>
+        </div>
+
+        <div class="side-tabs">
+          <button type="button" class="side-tab active" data-filter="all">전체 36</button>
+          <button type="button" class="side-tab" data-filter="day1">Day 1 (18)</button>
+          <button type="button" class="side-tab" data-filter="day2">Day 2 (18)</button>
+        </div>
+      </div>
+
+      <div class="slots-scroll" id="slotsScroll"></div>
+
+      <div class="side-footer">
+        <div class="sync-status-line">
+          <span>● presentation-schedule.html 자동 연동</span>
+          <span id="syncTimeLabel">준비됨</span>
+        </div>
+        <button type="button" class="btn btn-teal" id="openScheduleBottomBtn" style="justify-content:center;width:100%;">
+          📋 발표 시간표에서 결과 확인하기 →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Roster Setup Modal -->
+  <div class="modal-backdrop" id="rosterModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rosterModalTitle">
+      <div class="modal-header">
+        <h2 id="rosterModalTitle">추첨 학생 명단 설정 (최대 36명)</h2>
+        <button type="button" class="modal-close" id="closeRosterBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="rosterTextarea">학번 · 이름 입력 (한 줄에 1명)</label>
+        <p class="field-help">
+          <code>학번, 이름</code> 또는 <code>학번 이름</code> 또는 <code>학번, 이름, 서비스주제</code> 형식으로 입력하거나 CSV 파일을 불러오세요. (기본으로 36명 테스트 명단이 준비되어 있습니다.)
+        </p>
+        <textarea id="rosterTextarea" spellcheck="false"></textarea>
+        <div class="roster-toolbar">
+          <div class="dock-group">
+            <label class="btn" for="csvFileInput" style="cursor:pointer;">📁 CSV 파일 불러오기</label>
+            <input type="file" id="csvFileInput" accept=".csv,.txt" style="display:none;" />
+            <button type="button" class="btn" id="loadSampleBtn">🧪 36명 테스트 명단 채우기</button>
+          </div>
+          <span class="roster-count-pill" id="rosterCountPill">인식된 학생: 36명</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="cancelRosterBtn">취소</button>
+        <button type="button" class="btn btn-hero" id="applyRosterBtn" style="padding:8px 16px;font-size:13px;">명단 적용 및 새 추첨 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finale Completion Modal -->
+  <div class="modal-backdrop" id="finaleModal" aria-hidden="true">
+    <div class="modal-card finale-card" role="dialog" aria-modal="true" aria-labelledby="finaleTitle">
+      <div class="modal-body" style="padding:28px 26px;">
+        <div class="finale-emoji">🏆</div>
+        <h2 class="finale-title" id="finaleTitle">전체 발표 순서 추첨 완료!</h2>
+        <p class="finale-sub" id="finaleSub">36명의 발표 슬롯이 모두 확정되어 발표 시간표에 자동 반영되었습니다.</p>
+        <div class="finale-summary">
+          <div class="finale-stat">
+            <div class="finale-stat-label">Day 1 · 12월 7일 (월)</div>
+            <div class="finale-stat-val" style="color:#93c5fd;" id="finaleDay1Count">18 / 18명</div>
+          </div>
+          <div class="finale-stat">
+            <div class="finale-stat-label">Day 2 · 12월 14일 (월)</div>
+            <div class="finale-stat-val" style="color:#5eead4;" id="finaleDay2Count">18 / 18명</div>
+          </div>
+        </div>
+        <div class="finale-actions">
+          <button type="button" class="btn btn-hero" id="finaleOpenScheduleBtn">📋 발표 시간표 (presentation-schedule.html)에서 결과 보기 →</button>
+          <div class="dock-group" style="justify-content:center;">
+            <button type="button" class="btn" id="finaleCloseBtn">무대 보기로 돌아가기</button>
+            <button type="button" class="btn btn-danger" id="finaleResetBtn">처음부터 다시 추첨</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="webgl-audio.js"></script>
+  <script src="webgl-engine.js"></script>
+  <script src="webgl-draw.js"></script>
+</body>
+</html>

@@ -54,7 +54,7 @@ await cp(path.join(repoRoot, 'packages', 'web-deck', 'web-deck.css'), path.join(
 await cp(path.join(repoRoot, 'packages', 'web-deck', 'authoring.css'), path.join(outputRoot, 'packages', 'web-deck', 'authoring.css'));
 await cp(path.join(repoRoot, 'packages', 'web-deck', 'web-deck.js'), path.join(outputRoot, 'packages', 'web-deck', 'web-deck.js'));
 
-for (const lecture of releasedLectures) {
+for (const lecture of [...releasedLectures, 'final-exam']) {
   await cp(
     path.join(repoRoot, 'lectures', lecture),
     path.join(outputRoot, 'lectures', lecture),

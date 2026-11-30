@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 
-def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), cover_title=None):
+def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), cover_title=None, supplement=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
@@ -72,22 +72,23 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), co
 
     sections = []
     slide_map = []
-    title = cover_title or (f'실전 웹서비스개발 – {week}주차', f'Practical Web Service Development – Week {week}')
-    cover_variant = 'topic' if cover_title else 'weekly'
-    eyebrow = '' if cover_title else tr(
-        'cover_eyebrow',
-        ('2026학년도 2학기 실전웹서비스개발', 'Practical Web Service Development · Fall 2026'),
-        cls='wd-lesson-cover__eyebrow',
-    )
-    sections.append(f'<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="{cover_variant}" role="region">\n<div class="wd-lesson-cover__content">' +
-                    eyebrow +
-                    tr('cover_title', title, 'h1', 'wd-lesson-title') +
-                    tr('cover_subtitle', subtitle, cls='wd-lesson-cover__subtitle') +
-                    f'</div><p class="wd-lesson-source">LECTURE {week:02}</p></section>')
-    slide_map.append(dict(number=1, id='cover', kind='cover', title=title[0], subtitle=subtitle[0]))
-    ids = {'cover'}
+    if supplement is None:
+        title = cover_title or (f'실전 웹서비스개발 – {week}주차', f'Practical Web Service Development – Week {week}')
+        cover_variant = 'topic' if cover_title else 'weekly'
+        eyebrow = '' if cover_title else tr(
+            'cover_eyebrow',
+            ('2026학년도 2학기 실전웹서비스개발', 'Practical Web Service Development · Fall 2026'),
+            cls='wd-lesson-cover__eyebrow',
+        )
+        sections.append(f'<section class="wd-slide wd-lesson-slide wd-lesson-cover is-active" data-wd-slide="cover" data-wd-cover="{cover_variant}" role="region">\n<div class="wd-lesson-cover__content">' +
+                        eyebrow +
+                        tr('cover_title', title, 'h1', 'wd-lesson-title') +
+                        tr('cover_subtitle', subtitle, cls='wd-lesson-cover__subtitle') +
+                        f'</div><p class="wd-lesson-source">LECTURE {week:02}</p></section>')
+        slide_map.append(dict(number=1, id='cover', kind='cover', title=title[0], subtitle=subtitle[0]))
+    ids = {slide['id'] for slide in slide_map}
     chapter = 0
-    for number, slide in enumerate(slides, 2):
+    for number, slide in enumerate(slides, len(sections) + 1):
         ident = slide['id']
         assert re.fullmatch(r'[a-z][a-z0-9-]*', ident) and ident not in ids, ident
         ids.add(ident)
@@ -96,12 +97,13 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), co
         assert kind in ('chapter', 'content')
         cls = 'wd-lesson-chapter' if kind == 'chapter' else 'wd-slide--content'
         concept = f' data-wd-concept="{ident}"' if kind == 'content' else ''
-        parts = [f'<section class="wd-slide wd-lesson-slide {cls}" data-wd-slide="{ident}"{concept} role="region">']
+        active = ' is-active' if number == 1 else ''
+        parts = [f'<section class="wd-slide wd-lesson-slide {cls}{active}" data-wd-slide="{ident}"{concept} role="region">']
         if kind == 'chapter':
             chapter += 1
             assert not slide.get('columns'), f'{ident}: no body on chapter covers'
             parts.append(tr(key + '_number', (f'{chapter:02}',) * 2, cls='wd-lesson-eyebrow'))
-        parts.append(tr(key + '_title', slide['title'], 'h2', 'wd-slide-heading'))
+        parts.append(tr(key + '_title', slide['title'], 'h1' if number == 1 else 'h2', 'wd-slide-heading'))
         if slide.get('lead'):
             parts.append(tr(key + '_lead', slide['lead'], cls='wd-slide-lead'))
         if kind == 'content':
@@ -122,11 +124,27 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), co
         slide_map.append(dict(number=number, id=ident, kind=kind, title=slide['title'][0], subtitle=slide.get('lead', ('', ''))[0], sources=slide.get('sources', [])))
 
     page_subject = cover_title or subtitle
-    page_title = (f'{week:02} | {page_subject[0]}', f'{week:02} | {page_subject[1]}')
+    home = f'{relative(repository)}/'
+    if supplement is None:
+        page_title = (f'{week:02} | {page_subject[0]}', f'{week:02} | {page_subject[1]}')
+        body_identity = f'data-lecture="{week:02}"'
+        shared = relative(repository / 'lectures/shared/lecture-deck.js')
+        bootstrap = f'''<script src="{shared}"></script>
+<script>window.WEB_DECK_CONFIG.homeHref = '{home}';</script>'''
+    else:
+        page_title = page_subject
+        body_identity = f'data-wd-supplement="{html.escape(supplement, quote=True)}"'
+        messages['ko']['course_title'] = '실전 웹 서비스 개발 · 2026년 2학기'
+        messages['en']['course_title'] = 'Practical Web Service Development · Fall 2026'
+        bootstrap = f'''<script>
+window.WEB_DECK_CONFIG = {{
+  brandKey: 'course_title', homeHref: '{home}', locales: ['ko', 'en'],
+  defaultLocale: 'ko', storageKey: 'pwd.webDeck.language', messages: window.LECTURE_CONTENT
+}};
+</script>'''
     for key in ('page_title', 'ui_deck_label', 'lecture_title'):
         messages['ko'][key], messages['en'][key] = page_title
     package = relative(repository / 'packages/web-deck')
-    shared = relative(repository / 'lectures/shared/lecture-deck.js')
     extra_styles = ''
     for stylesheet in stylesheets:
         assert (root / stylesheet).is_file(), stylesheet
@@ -141,14 +159,13 @@ def build(root, week, subtitle, slides, *, render_extra=None, stylesheets=(), co
 <link rel="stylesheet" href="{package}/web-deck.css">
 <link rel="stylesheet" href="{package}/authoring.css">{extra_styles}
 </head>
-<body class="wd-page-body" data-lecture="{week:02}">
+<body class="wd-page-body" {body_identity}>
 <main class="wd-deck" data-web-deck data-wd-authoring="v1" data-wd-format="week-05">
 <div class="wd-viewport" data-wd-viewport><div class="wd-stage" data-wd-stage>
 ''' + '\n\n'.join(sections) + f'''
 </div></div></main>
 <script src="lecture-content.js"></script>
-<script src="{shared}"></script>
-<script>window.WEB_DECK_CONFIG.homeHref = '{relative(repository)}/';</script>
+{bootstrap}
 <script src="{package}/vendor/prism/prism.js" data-manual></script>
 <script src="{package}/web-deck.js"></script>
 </body>

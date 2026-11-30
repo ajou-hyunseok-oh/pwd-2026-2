@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹 서비스 발표 슬롯 테이블 | 12월 7일 · 12월 14일</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --day1: #2563eb;
+      --day1-soft: #eff6ff;
+      --day2: #0d9488;
+      --day2-soft: #f0fdfa;
+      --status-wait-bg: #f1f5f9;
+      --status-wait-text: #475569;
+      --status-live-bg: #fef3c7;
+      --status-live-text: #b45309;
+      --status-done-bg: #dcfce7;
+      --status-done-text: #15803d;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .save-indicator {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      color: #dc2626;
+    }
+
+    .btn-danger:hover {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .btn-webgl {
+      background: linear-gradient(135deg, #2563eb 0%, #e11d48 100%);
+      border-color: transparent;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-webgl:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, #1d4ed8 0%, #be123c 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .sync-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .sync-banner.hidden {
+      display: none;
+    }
+
+    .sync-banner-close {
+      border: none;
+      background: transparent;
+      color: #047857;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    tbody tr.slot-synced-flash {
+      animation: rowSyncedPulse 1.5s ease;
+    }
+
+    @keyframes rowSyncedPulse {
+      0% { background: #fef08a; }
+      100% { background: transparent; }
+    }
+
+    /* Schedule Layout */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .days-grid.single-view {
+      grid-template-columns: 1fr;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .day-card.hidden {
+      display: none;
+    }
+
+    .day-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .day-header.day1 {
+      background: linear-gradient(180deg, var(--day1-soft) 0%, #ffffff 100%);
+      border-top: 4px solid var(--day1);
+    }
+
+    .day-header.day2 {
+      background: linear-gradient(180deg, var(--day2-soft) 0%, #ffffff 100%);
+      border-top: 4px solid var(--day2);
+    }
+
+    .day-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .day1 .day-tag {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--day1);
+    }
+
+    .day2 .day-tag {
+      background: rgba(13, 148, 136, 0.12);
+      color: var(--day2);
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .day-meta {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-progress {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .day-progress strong {
+      color: var(--text);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr.hour-boundary td {
+      border-top: 2px solid var(--border);
+    }
+
+    tbody tr.status-live {
+      background: #fffbeb;
+    }
+
+    tbody tr.status-done {
+      background: #f8fafc;
+    }
+
+    tbody tr.status-done .time-cell {
+      color: var(--text-light);
+    }
+
+    .col-slot {
+      width: 62px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .slot-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .global-num {
+      display: block;
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-cell {
+      width: 118px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .hour-chip {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-top: 1px;
+    }
+
+    .cell-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .cell-input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .cell-input:hover {
+      border-color: var(--border);
+      background: #ffffff;
+    }
+
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .presenter-input {
+      font-weight: 600;
+      min-width: 110px;
+    }
+
+    .topic-input {
+      min-width: 150px;
+    }
+
+    .col-status {
+      width: 78px;
+      text-align: center;
+    }
+
+    .status-pill {
+      border: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .status-pill:active {
+      transform: scale(0.96);
+    }
+
+    .status-pill[data-status="wait"] {
+      background: var(--status-wait-bg);
+      color: var(--status-wait-text);
+    }
+
+    .status-pill[data-status="live"] {
+      background: var(--status-live-bg);
+      color: var(--status-live-text);
+    }
+
+    .status-pill[data-status="done"] {
+      background: var(--status-done-bg);
+      color: var(--status-done-text);
+    }
+
+    .footnote {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field-help {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .days-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 12px 48px;
+      }
+      .hero {
+        padding: 20px 18px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+      .toolbar,
+      .save-indicator,
+      .sync-banner,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .hero,
+      .day-card,
+      .footnote {
+        box-shadow: none;
+        border-color: #cbd5e1;
+      }
+      .days-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .day-card {
+        page-break-after: always;
+        break-after: page;
+      }
+      .day-card:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .cell-input {
+        padding: 2px 4px;
+        border: none;
+      }
+      .cell-input::placeholder {
+        color: transparent;
+      }
+      tbody td {
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge">PWD 2026-2 · 웹 서비스 프로젝트 발표</div>
+          <h1>웹 서비스 발표 슬롯 테이블</h1>
+          <p class="subtitle">사다리 게임 추첨 결과를 바로 입력하고 현장에서 진행 상태를 관리할 수 있는 발표 시간표입니다.</p>
+        </div>
+        <div class="save-indicator" id="saveIndicator">브라우저 자동 저장 활성화</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">발표 일정</div>
+          <div class="stat-value">12월 7일(월) · 12월 14일(월)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">진행 시간 (휴식 없음)</div>
+          <div class="stat-value">16:30 – 19:30 (각 3시간)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">발표 인원</div>
+          <div class="stat-value">총 36명 (일별 18명)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">1인당 배정 시간</div>
+          <div class="stat-value">10분 (발표 · 시연 · 전환 포함)</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="tab-group" role="tablist" aria-label="날짜 보기 선택">
+        <button class="tab-btn active" data-view="all" role="tab" aria-selected="true">전체 보기 (2일)</button>
+        <button class="tab-btn" data-view="day1" role="tab" aria-selected="false">12월 7일 (월)</button>
+        <button class="tab-btn" data-view="day2" role="tab" aria-selected="false">12월 14일 (월)</button>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-webgl" href="webgl-draw.html">🎯 3D WebGL 추첨 게임</a>
+        <button class="btn btn-primary" id="openImportBtn" type="button">사다리 결과 일괄 입력</button>
+        <button class="btn" id="exportCsvBtn" type="button">CSV 내보내기</button>
+        <button class="btn" id="printBtn" type="button">인쇄 / PDF 저장</button>
+        <button class="btn btn-danger" id="resetBtn" type="button">초기화</button>
+      </div>
+    </div>
+
+    <div class="sync-banner hidden" id="syncBanner" role="status">
+      <span id="syncBannerText">🎉 3D WebGL 마블 추첨 결과가 발표 시간표에 자동 반영되었습니다.</span>
+      <button type="button" class="sync-banner-close" id="syncBannerClose" aria-label="알림 닫기">&times;</button>
+    </div>
+
+    <main class="days-grid" id="daysGrid"></main>
+
+    <footer class="footnote">
+      <span><strong>진행 안내:</strong> 각 슬롯 10분에는 발표·웹 서비스 시연·질의응답 및 다음 발표자 화면 전환 시간이 포함됩니다.</span>
+      <span>상태 버튼을 클릭하면 <strong>대기 → 발표중 → 완료</strong> 순으로 전환됩니다.</span>
+    </footer>
+  </div>
+
+  <!-- Bulk Import Modal -->
+  <div class="modal-backdrop" id="importModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-header">
+        <h2 id="importModalTitle">사다리 게임 결과 일괄 입력</h2>
+        <button class="modal-close" id="closeImportBtn" type="button" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="importTarget">적용 대상</label>
+        <select id="importTarget">
+          <option value="all">전체 36명 (12월 7일 18명 → 12월 14일 18명)</option>
+          <option value="day1">Day 1 — 12월 7일 (월) 18명만 입력</option>
+          <option value="day2">Day 2 — 12월 14일 (월) 18명만 입력</option>
+        </select>
+
+        <label class="field-label" for="importTextarea">발표자 명단 (한 줄에 한 명씩 입력)</label>
+        <p class="field-help">
+          사다리 게임 결과를 순서대로 붙여넣으세요. <code>이름 / 서비스명</code> 또는 <code>이름, 서비스명</code> 형태로 입력하면 발표자와 주제 칸에 자동으로 나뉘어 들어갑니다.
+        </p>
+        <textarea id="importTextarea" placeholder="예시:
+홍길동 / AI 여행 플래너
+김영희 / 캠퍼스 중고거래
+이철수"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="cancelImportBtn" type="button">취소</button>
+        <button class="btn btn-primary" id="applyImportBtn" type="button">슬롯에 반영하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "pwd_2026_2_presentation_slots_v1";
+    const START_MINUTES = 16 * 60 + 30; // 16:30
+    const SLOT_MINUTES = 10;
+    const SLOTS_PER_DAY = 18;
+
+    const DAYS = [
+      {
+        id: "day1",
+        tag: "DAY 1",
+        dateLabel: "2026년 12월 7일 (월)",
+        shortDate: "12월 7일 (월)",
+        globalOffset: 0
+      },
+      {
+        id: "day2",
+        tag: "DAY 2",
+        dateLabel: "2026년 12월 14일 (월)",
+        shortDate: "12월 14일 (월)",
+        globalOffset: 18
+      }
+    ];
+
+    const STATUS_ORDER = ["wait", "live", "done"];
+    const STATUS_LABEL = {
+      wait: "대기",
+      live: "발표중",
+      done: "완료"
+    };
+
+    function formatTime(totalMinutes) {
+      const hours = String(Math.floor(totalMinutes / 60)).padStart(2, "0");
+      const minutes = String(totalMinutes % 60).padStart(2, "0");
+      return `${hours}:${minutes}`;
+    }
+
+    function getSlotTimeRange(slotIndex) {
+      const start = START_MINUTES + slotIndex * SLOT_MINUTES;
+      const end = start + SLOT_MINUTES;
+      return `${formatTime(start)} – ${formatTime(end)}`;
+    }
+
+    function getHourBlockLabel(slotIndex) {
+      const hourNum = Math.floor(slotIndex / 6) + 1;
+      return `${hourNum}시간차`;
+    }
+
+    function createDefaultData() {
+      const data = {};
+      DAYS.forEach((day) => {
+        data[day.id] = Array.from({ length: SLOTS_PER_DAY }, () => ({
+          presenter: "",
+          topic: "",
+          status: "wait"
+        }));
+      });
+      return data;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultData();
+        const parsed = JSON.parse(raw);
+        const fallback = createDefaultData();
+        DAYS.forEach((day) => {
+          if (Array.isArray(parsed[day.id])) {
+            fallback[day.id] = fallback[day.id].map((item, idx) => ({
+              presenter: parsed[day.id][idx]?.presenter || "",
+              topic: parsed[day.id][idx]?.topic || "",
+              status: STATUS_ORDER.includes(parsed[day.id][idx]?.status)
+                ? parsed[day.id][idx].status
+                : "wait"
+            }));
+          }
+        });
+        return fallback;
+      } catch {
+        return createDefaultData();
+      }
+    }
+
+    let scheduleData = loadData();
+    let currentView = "all";
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(scheduleData));
+        const indicator = document.getElementById("saveIndicator");
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        indicator.textContent = `자동 저장됨 (${hh}:${mm}:${ss})`;
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function updateDayProgress(dayId) {
+      const slots = scheduleData[dayId];
+      const assigned = slots.filter((s) => s.presenter.trim() !== "").length;
+      const done = slots.filter((s) => s.status === "done").length;
+      const el = document.getElementById(`progress-${dayId}`);
+      if (el) {
+        el.innerHTML = `배정 <strong>${assigned}</strong>/${SLOTS_PER_DAY}명<br/>완료 <strong>${done}</strong>/${SLOTS_PER_DAY}명`;
+      }
+    }
+
+    function renderSchedule() {
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = "";
+      grid.classList.toggle("single-view", currentView !== "all");
+
+      DAYS.forEach((day) => {
+        const card = document.createElement("section");
+        card.className = `day-card${currentView !== "all" && currentView !== day.id ? " hidden" : ""}`;
+        card.dataset.dayId = day.id;
+
+        const header = document.createElement("div");
+        header.className = `day-header ${day.id}`;
+        header.innerHTML = `
+          <div>
+            <span class="day-tag">${day.tag}</span>
+            <h2 class="day-title">${day.dateLabel}</h2>
+            <div class="day-meta">16:30 – 19:30 · 10분 × ${SLOTS_PER_DAY}명 (슬롯 #${String(day.globalOffset + 1).padStart(2, "0")} ~ #${String(day.globalOffset + SLOTS_PER_DAY).padStart(2, "0")})</div>
+          </div>
+          <div class="day-progress" id="progress-${day.id}"></div>
+        `;
+
+        const tableWrap = document.createElement("div");
+        tableWrap.className = "table-wrap";
+
+        const table = document.createElement("table");
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th class="col-slot">순번</th>
+              <th>발표 시간</th>
+              <th>발표자</th>
+              <th>웹 서비스명 / 주제</th>
+              <th class="col-status">상태</th>
+            </tr>
+          </thead>
+        `;
+
+        const tbody = document.createElement("tbody");
+
+        scheduleData[day.id].forEach((slot, idx) => {
+          const tr = document.createElement("tr");
+          tr.dataset.slotKey = `${day.id}-${idx}`;
+          if (idx > 0 && idx % 6 === 0) {
+            tr.classList.add("hour-boundary");
+          }
+          if (slot.status === "live") tr.classList.add("status-live");
+          if (slot.status === "done") tr.classList.add("status-done");
+
+          const localNum = String(idx + 1).padStart(2, "0");
+          const globalNum = String(day.globalOffset + idx + 1).padStart(2, "0");
+          const timeRange = getSlotTimeRange(idx);
+          const hourLabel = idx % 6 === 0 ? `<span class="hour-chip">${getHourBlockLabel(idx)} 시작</span>` : "";
+
+          tr.innerHTML = `
+            <td class="col-slot">
+              <span class="slot-num">${localNum}</span>
+              <span class="global-num">#${globalNum}</span>
+            </td>
+            <td class="time-cell">
+              ${timeRange}
+              ${hourLabel}
+            </td>
+            <td>
+              <input
+                type="text"
+                class="cell-input presenter-input"
+                placeholder="이름 / 학번"
+                aria-label="${day.shortDate} ${localNum}번 발표자"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                class="cell-input topic-input"
+                placeholder="웹 서비스명 또는 주제"
+                aria-label="${day.shortDate} ${localNum}번 웹 서비스명"
+              />
+            </td>
+            <td class="col-status">
+              <button type="button" class="status-pill" data-status="${slot.status}">
+                ${STATUS_LABEL[slot.status]}
+              </button>
+            </td>
+          `;
+
+          const presenterInput = tr.querySelector(".presenter-input");
+          const topicInput = tr.querySelector(".topic-input");
+          const statusBtn = tr.querySelector(".status-pill");
+
+          presenterInput.value = slot.presenter;
+          topicInput.value = slot.topic;
+
+          presenterInput.addEventListener("input", (e) => {
+            scheduleData[day.id][idx].presenter = e.target.value;
+            saveData();
+            updateDayProgress(day.id);
+          });
+
+          topicInput.addEventListener("input", (e) => {
+            scheduleData[day.id][idx].topic = e.target.value;
+            saveData();
+          });
+
+          statusBtn.addEventListener("click", () => {
+            const currentIdx = STATUS_ORDER.indexOf(scheduleData[day.id][idx].status);
+            const nextStatus = STATUS_ORDER[(currentIdx + 1) % STATUS_ORDER.length];
+            scheduleData[day.id][idx].status = nextStatus;
+
+            statusBtn.dataset.status = nextStatus;
+            statusBtn.textContent = STATUS_LABEL[nextStatus];
+            tr.classList.toggle("status-live", nextStatus === "live");
+            tr.classList.toggle("status-done", nextStatus === "done");
+
+            saveData();
+            updateDayProgress(day.id);
+          });
+
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        tableWrap.appendChild(table);
+        card.appendChild(header);
+        card.appendChild(tableWrap);
+        grid.appendChild(card);
+
+        updateDayProgress(day.id);
+      });
+    }
+
+    // View tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        renderSchedule();
+      });
+    });
+
+    // Print
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Export CSV
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["날짜", "전체순번", "일별순번", "발표시간", "발표자", "웹서비스명/주제", "상태"]];
+      DAYS.forEach((day) => {
+        scheduleData[day.id].forEach((slot, idx) => {
+          rows.push([
+            day.dateLabel,
+            day.globalOffset + idx + 1,
+            idx + 1,
+            getSlotTimeRange(idx),
+            slot.presenter,
+            slot.topic,
+            STATUS_LABEL[slot.status]
+          ]);
+        });
+      });
+
+      const csv = rows
+        .map((row) =>
+          row
+            .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+            .join(",")
+        )
+        .join("\r\n");
+
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "web-service-presentation-schedule-1207-1214.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("입력된 발표자, 주제, 진행 상태를 모두 초기화할까요?")) return;
+      scheduleData = createDefaultData();
+      saveData();
+      renderSchedule();
+    });
+
+    // Bulk import modal
+    const importModal = document.getElementById("importModal");
+    const importTarget = document.getElementById("importTarget");
+    const importTextarea = document.getElementById("importTextarea");
+
+    function openImportModal() {
+      if (currentView === "day1" || currentView === "day2") {
+        importTarget.value = currentView;
+      }
+      importModal.classList.add("open");
+      importModal.setAttribute("aria-hidden", "false");
+      importTextarea.focus();
+    }
+
+    function closeImportModal() {
+      importModal.classList.remove("open");
+      importModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openImportBtn").addEventListener("click", openImportModal);
+    document.getElementById("closeImportBtn").addEventListener("click", closeImportModal);
+    document.getElementById("cancelImportBtn").addEventListener("click", closeImportModal);
+
+    importModal.addEventListener("click", (e) => {
+      if (e.target === importModal) closeImportModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && importModal.classList.contains("open")) {
+        closeImportModal();
+      }
+    });
+
+    document.getElementById("applyImportBtn").addEventListener("click", () => {
+      const lines = importTextarea.value
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+
+      if (lines.length === 0) {
+        alert("입력할 명단을 한 줄 이상 작성해 주세요.");
+        return;
+      }
+
+      const target = importTarget.value;
+      const parsed = lines.map((line) => {
+        const parts = line.split(/\s*[/,\t]\s*/);
+        return {
+          presenter: parts[0] || "",
+          topic: parts.slice(1).join(" / ") || ""
+        };
+      });
+
+      if (target === "all") {
+        parsed.slice(0, SLOTS_PER_DAY * 2).forEach((entry, idx) => {
+          const dayId = idx < SLOTS_PER_DAY ? "day1" : "day2";
+          const slotIdx = idx % SLOTS_PER_DAY;
+          scheduleData[dayId][slotIdx].presenter = entry.presenter;
+          if (entry.topic) scheduleData[dayId][slotIdx].topic = entry.topic;
+        });
+      } else {
+        parsed.slice(0, SLOTS_PER_DAY).forEach((entry, idx) => {
+          scheduleData[target][idx].presenter = entry.presenter;
+          if (entry.topic) scheduleData[target][idx].topic = entry.topic;
+        });
+      }
+
+      saveData();
+      renderSchedule();
+      importTextarea.value = "";
+      closeImportModal();
+    });
+
+    // Live sync with 3D WebGL Marble Draw Game (localStorage + BroadcastChannel + URL hash fallback)
+    const syncBanner = document.getElementById("syncBanner");
+    const syncBannerText = document.getElementById("syncBannerText");
+    document.getElementById("syncBannerClose").addEventListener("click", () => {
+      syncBanner.classList.add("hidden");
+    });
+
+    function showSyncBanner(message) {
+      syncBannerText.textContent = message;
+      syncBanner.classList.remove("hidden");
+    }
+
+    function flashUpdatedSlot(updatedSlot) {
+      if (!updatedSlot || !updatedSlot.dayId) return;
+      const row = document.querySelector(`tr[data-slot-key="${updatedSlot.dayId}-${updatedSlot.slotIdx}"]`);
+      if (row) {
+        row.classList.remove("slot-synced-flash");
+        void row.offsetWidth;
+        row.classList.add("slot-synced-flash");
+        row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function decodeDrawSyncHash(encoded) {
+      const b64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function applyHashSyncIfPresent() {
+      const hash = window.location.hash || "";
+      if (!hash.startsWith("#drawSync=")) return;
+      try {
+        const encoded = hash.slice("#drawSync=".length);
+        const compact = decodeDrawSyncHash(encoded);
+        const fresh = createDefaultData();
+        if (Array.isArray(compact.d1)) {
+          fresh.day1 = fresh.day1.map((_, idx) => ({
+            presenter: compact.d1[idx]?.[0] || "",
+            topic: compact.d1[idx]?.[1] || "",
+            status: STATUS_ORDER.includes(compact.d1[idx]?.[2]) ? compact.d1[idx][2] : "wait"
+          }));
+        }
+        if (Array.isArray(compact.d2)) {
+          fresh.day2 = fresh.day2.map((_, idx) => ({
+            presenter: compact.d2[idx]?.[0] || "",
+            topic: compact.d2[idx]?.[1] || "",
+            status: STATUS_ORDER.includes(compact.d2[idx]?.[2]) ? compact.d2[idx][2] : "wait"
+          }));
+        }
+        scheduleData = fresh;
+        saveData();
+        const totalFilled =
+          scheduleData.day1.filter((s) => s.presenter.trim()).length +
+          scheduleData.day2.filter((s) => s.presenter.trim()).length;
+        showSyncBanner(`🎉 3D WebGL 마블 서바이벌 추첨 결과가 반영되었습니다! (총 ${totalFilled}/36명 배정 완료)`);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch {
+        // Ignore malformed hash payload
+      }
+    }
+
+    function syncFromExternalData(incomingData, updatedSlot) {
+      if (!incomingData) return;
+      const fallback = createDefaultData();
+      DAYS.forEach((day) => {
+        if (Array.isArray(incomingData[day.id])) {
+          fallback[day.id] = fallback[day.id].map((_, idx) => ({
+            presenter: incomingData[day.id][idx]?.presenter || "",
+            topic: incomingData[day.id][idx]?.topic || "",
+            status: STATUS_ORDER.includes(incomingData[day.id][idx]?.status)
+              ? incomingData[day.id][idx].status
+              : "wait"
+          }));
+        }
+      });
+      scheduleData = fallback;
+      renderSchedule();
+      flashUpdatedSlot(updatedSlot);
+      const indicator = document.getElementById("saveIndicator");
+      const now = new Date();
+      const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      indicator.textContent = `3D 추첨 실시간 반영됨 (${ts})`;
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          syncFromExternalData(JSON.parse(e.newValue), null);
+        } catch {
+          // ignore
+        }
+      }
+    });
+
+    try {
+      if ("BroadcastChannel" in window) {
+        const ch = new BroadcastChannel("pwd_2026_2_schedule_sync");
+        ch.addEventListener("message", (e) => {
+          if (e.data && e.data.type === "schedule-sync" && e.data.scheduleData) {
+            syncFromExternalData(e.data.scheduleData, e.data.updatedSlot);
+          }
+        });
+      }
+    } catch {
+      // ignore
+    }
+
+    // Initial render
+    applyHashSyncIfPresent();
+    renderSchedule();
+  </script>
+</body>
+</html>
