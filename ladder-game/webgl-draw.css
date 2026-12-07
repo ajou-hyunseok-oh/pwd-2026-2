@@ -461,6 +461,10 @@ html, body {
   flex-wrap: wrap;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn {
   border: 1px solid var(--panel-border-strong);
   background: rgba(30, 41, 59, 0.72);

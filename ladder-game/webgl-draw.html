@@ -149,13 +149,14 @@
       <div class="modal-body">
         <label class="field-label" for="rosterTextarea">학번 · 이름 입력 (한 줄에 1명)</label>
         <p class="field-help">
-          <code>학번, 이름</code> 또는 <code>학번 이름</code> 또는 <code>학번, 이름, 서비스주제</code> 형식으로 입력하거나 CSV 파일을 불러오세요. (기본으로 36명 테스트 명단이 준비되어 있습니다.)
+          <code>학번, 이름</code> 또는 <code>학번 이름</code> 또는 <code>학번, 이름, 서비스주제</code> 형식으로 입력하거나 CSV 파일을 불러오세요.
         </p>
         <textarea id="rosterTextarea" spellcheck="false"></textarea>
         <div class="roster-toolbar">
           <div class="dock-group">
             <label class="btn" for="csvFileInput" style="cursor:pointer;">📁 CSV 파일 불러오기</label>
             <input type="file" id="csvFileInput" accept=".csv,.txt" style="display:none;" />
+            <button type="button" class="btn" id="loadClassRosterBtn" hidden>수강생 명단 채우기</button>
             <button type="button" class="btn" id="loadSampleBtn">🧪 36명 테스트 명단 채우기</button>
           </div>
           <span class="roster-count-pill" id="rosterCountPill">인식된 학생: 36명</span>

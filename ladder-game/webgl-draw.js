@@ -168,7 +168,8 @@
   // ============================================================================
   // App State
   // ============================================================================
-  let roster = DEFAULT_TEST_STUDENTS.map((s) => ({ ...s }));
+  let classRoster = [];
+  let roster = [];
   let scheduleData = createEmptySchedule();
   let history = []; // [{ dayId, slotIdx, student, color }]
   let orderMode = "mystery"; // mystery | sequential
@@ -222,6 +223,7 @@
   const rosterTextarea = document.getElementById("rosterTextarea");
   const rosterCountPill = document.getElementById("rosterCountPill");
   const csvFileInput = document.getElementById("csvFileInput");
+  const loadClassRosterBtn = document.getElementById("loadClassRosterBtn");
 
   const finaleModal = document.getElementById("finaleModal");
   const finaleDay1Count = document.getElementById("finaleDay1Count");
@@ -262,12 +264,32 @@
     }
   }
 
+  async function loadClassRoster() {
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return [];
+
+    try {
+      const response = await fetch("students.csv", { cache: "no-store" });
+      if (!response.ok) return [];
+      return parseStudentLines(await response.text());
+    } catch {
+      return [];
+    }
+  }
+
   function loadSavedSession() {
+    const defaultRoster = classRoster.length ? classRoster : DEFAULT_TEST_STUDENTS;
+    roster = defaultRoster;
     try {
       const rawDraw = localStorage.getItem(DRAW_STATE_KEY);
       if (rawDraw) {
         const parsed = JSON.parse(rawDraw);
-        if (Array.isArray(parsed.roster) && parsed.roster.length > 0) {
+        const unstartedSample = classRoster.length > 0 && !parsed.history?.length &&
+          parsed.roster?.length === DEFAULT_TEST_STUDENTS.length &&
+          DEFAULT_TEST_STUDENTS.every((student, index) => {
+            const saved = parsed.roster[index];
+            return saved?.id === student.id && saved.name === student.name && !saved.topic;
+          });
+        if (Array.isArray(parsed.roster) && parsed.roster.length > 0 && !unstartedSample) {
           roster = parsed.roster;
         }
         if (Array.isArray(parsed.history)) {
@@ -306,7 +328,7 @@
         });
       }
     } catch {
-      roster = DEFAULT_TEST_STUDENTS.map((s) => ({ ...s }));
+      roster = defaultRoster;
       scheduleData = createEmptySchedule();
       history = [];
     }
@@ -930,6 +952,11 @@
 
     rosterTextarea.addEventListener("input", updateRosterCountPreview);
 
+    loadClassRosterBtn.addEventListener("click", () => {
+      rosterTextarea.value = studentsToText(classRoster);
+      updateRosterCountPreview();
+    });
+
     document.getElementById("loadSampleBtn").addEventListener("click", () => {
       rosterTextarea.value = studentsToText(DEFAULT_TEST_STUDENTS);
       updateRosterCountPreview();
@@ -987,7 +1014,9 @@
     });
   }
 
-  function init() {
+  async function init() {
+    classRoster = await loadClassRoster();
+    loadClassRosterBtn.hidden = classRoster.length === 0;
     loadSavedSession();
 
     // Sync active buttons to restored settings
