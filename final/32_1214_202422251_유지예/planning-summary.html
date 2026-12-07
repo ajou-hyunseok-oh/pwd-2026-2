@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[32] 유지예 — TimeSync 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.1px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 6px 8px;
+      font-size: 12.2px;
+      line-height: 1.48;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">32 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>TimeSync (타임싱크) — Context. Flexible. Sync.</h1>
+        <p class="subtitle">주간 일정 템플릿과 일간 예외 일정을 구분하고 컬러 코멘트로 맥락을 공유하는 팀 일정 조율 웹 플랫폼</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422251 유지예</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 18:40 – 18:50</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/fwyQ2HWnxrs" target="_blank">youtu.be/fwyQ2HWnxrs</a> (3:59)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 · 대상 사용자</h2>
+        <ul>
+          <li><strong>타겟:</strong> 협업 모임·팀플이 잦은 대학생 및 소규모 팀</li>
+          <li><strong>반복 입력 피로도:</strong> 링크마다 고정 스케줄(수업·알바 등)을 매번 재입력</li>
+          <li><strong>맥락 부재:</strong> O/X 정보만 있어 "소폭 조정 가능" 등 유연한 조율 불가</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안 및 주요 기능</h2>
+        <ul>
+          <li><strong>주간 일정 일괄 채움:</strong> 기본 시간표를 원클릭 전체 적용(비우기/채우기)</li>
+          <li><strong>일간 예외 일정 보호:</strong> 시험·휴가 등 특정 날짜만 개별 수정(덮어쓰기 방지)</li>
+          <li><strong>가로형 격자 교집합 뷰:</strong> 24시간 가로 블록으로 가능(흰색)/불가(색상)·교집합 확인</li>
+          <li><strong>컬러 코멘트·도트 인디케이터:</strong> 특정 날짜·시간대의 조율 맥락 메모 표시</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 핵심 사용 흐름</h2>
+        <div class="flow">
+          방 생성 → 팀원 '주간 일정' 원클릭 일괄 적용 → 예외 날짜 개별 수정 및 코멘트 → 실시간 교집합 확인 → 일정 확정
+        </div>
+        <ul>
+          <li><em>기능별 P1/P2/P3 우선순위 구분은 미언급</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> UI 구성 (PC / 모바일)</h2>
+        <ul>
+          <li><strong>좌측:</strong> 월간 달력(전원 불가 회색·가능 시간 표시) + 하단 주간 일정표</li>
+          <li><strong>우측:</strong> 선택 날짜 24시간 내 일정 조정 + 팀원별 상세 일정 바 + Comment 메모 창</li>
+          <li><strong>모바일:</strong> 좌측 주간·달력 + 일간 일정·코멘트는 팝업으로 표시</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React / SvelteKit (반응형 SPA)</dd>
+          <dt>Backend</dt><dd>Supabase (일정·코멘트 실시간 동기화)</dd>
+          <dt>Deploy</dt><dd>Vercel (CI/CD 자동 배포)</dd>
+          <dt>개발 정보</dt><dd>1인 개발 · 2026-09 ~ 2026-12</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 · KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 일정 제출 시간 <strong>80% 단축</strong>, 최종 합의 시간 최소화, 사이트 내 코멘트로 부차적 연락 감소</li>
+          <li><strong>핵심 KPI:</strong> 팀원 전원 입력 완료율, 코멘트 작성 활성도 <em>(목표 수치 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 4개 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202422251 유지예 · TimeSync</span>
+    </footer>
+  </article>
+</body>
+</html>

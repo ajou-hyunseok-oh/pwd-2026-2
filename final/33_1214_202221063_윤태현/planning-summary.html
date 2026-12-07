@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[33] 윤태현 — Design Your Room 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.1px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 5px 8px;
+      font-size: 12.1px;
+      line-height: 1.48;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">33 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>Design Your Room</h1>
+        <p class="subtitle">웹에서 2D 모눈종이로 내 방을 그리면 3D 공간으로 자동 변환되고, 가구를 직접 배치·스타일링하는 3D 인테리어 플랫폼</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202221063 윤태현 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 18:50 – 19:00</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/kvxS0PZRYpg" target="_blank">youtu.be/kvxS0PZRYpg</a> (5:48)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 · 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 자신의 취향에 맞춰 방을 직접 스타일링·디자인해 보고 싶은 사용자</li>
+          <li><strong>물리적 한계:</strong> 가구 구매 전 실제 방에 가져와 배치해 볼 수 없음</li>
+          <li><strong>현재 불편:</strong> 2D 사진·상상에 의존해 크기·분위기 미스매치 발생, 3D CAD·스케치업은 설치·조작 진입 장벽 높음</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안</h2>
+        <ul>
+          <li><strong>내 방 가상 복제:</strong> 웹 모눈종이 2D 도면으로 내 방 구조 손쉽게 구현</li>
+          <li><strong>자유로운 셀프 디자인:</strong> 가상 공간에 가구를 직접 가져와 배치·회전하며 스타일링</li>
+          <li><strong>실시간 3D 체험 &amp; 공유:</strong> 입체 공간 즉시 확인 및 쇼룸 공유·교류</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 및 우선순위</h2>
+        <ul>
+          <li><span class="tag">P1</span> 2D 모눈종이 도면 작성 (중앙 '+' 팝업)</li>
+          <li><span class="tag">P1</span> 실시간 2D-to-3D 룸 메쉬 자동 변환</li>
+          <li><span class="tag">P1</span> 3D 가구 배치 &amp; 360° 회전 시뮬레이션</li>
+          <li><span class="tag">P1</span> 내 방 디자인 저장 &amp; 불러오기</li>
+          <li><span class="tag">P2</span> 쇼룸 커뮤니티 갤러리 피드 · 타인 쇼룸 가져와 수정(리믹스)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용 흐름 (5단계)</h2>
+        <div class="flow">
+          Step 1 메인 랜딩('+' 클릭) → Step 2 모눈종이 내 방 그리기 → Step 3 '3D로 생성' 변환 → Step 4 가구 직접 배치·스타일링 → Step 5 저장 &amp; 쇼룸 공유
+        </div>
+        <ul>
+          <li><em>별도 화면 와이어프레임 미제시</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React · Vite (컴포넌트 선언형 UI 및 3D 뷰포트 통합)</dd>
+          <dt>Backend/DB</dt><dd>Supabase (인증, 방 구조·가구 배치 JSON 저장)</dd>
+          <dt>Deployment</dt><dd>Vercel (GitHub 연동 자동 배포)</dd>
+          <dt>비고</dt><dd><em>구체적 3D 라이브러리명·단계별 개발 일정 미언급</em></dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI</h2>
+        <ul>
+          <li>가구를 옮기지 않고도 가상 공간에서 다양한 배치를 시도해 최적의 방 완성</li>
+          <li>전문 3D 툴 없이 누구나 주도적으로 공간 스타일링 경험</li>
+          <li>쇼룸 갤러리를 통한 영감 공유 및 소셜 인테리어 커뮤니티 형성</li>
+          <li><strong>KPI:</strong> <em>영상·슬라이드 내 별도 KPI 미언급</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202221063 윤태현 · Design Your Room</span>
+    </footer>
+  </article>
+</body>
+</html>

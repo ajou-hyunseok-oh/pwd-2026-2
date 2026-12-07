@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[23] 김혜진 — Goods COLLECT 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #15803d;
+      --accent-soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.1px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 5px 8px;
+      font-size: 12.1px;
+      line-height: 1.48;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">23 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>Goods COLLECT (굿즈 컬렉트)</h1>
+        <p class="subtitle">굿즈 기록 · 컬렉션 관리 · 한눈에 보는 개인 소장품 — 개인 굿즈 수집자용 소장품·구매 정보 관리 및 시각화 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422289 김혜진 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 17:10 – 17:20</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/IGIGAXFoktY" target="_blank">youtu.be/IGIGAXFoktY</a> (4:31)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 · 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 애니메이션·게임·아이돌 등 여러 장르의 굿즈를 수집하는 개인 수집자</li>
+          <li><strong>문제:</strong> 쇼핑몰·중고거래·오프라인 등 구매 경로 분산으로 정보 관리가 어렵고, 보유 굿즈가 늘수록 작품·캐릭터·종류별 소장 현황 파악이 어려움</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안 및 주요 기능</h2>
+        <ul>
+          <li><strong>해결:</strong> 굿즈 정보를 한곳에 기록하고 검색·분류·컬렉션 시각화로 소장 현황을 한눈에 확인</li>
+          <li><strong>주요 기능:</strong> 굿즈 등록 · 컬렉션 목록 · 검색·필터 · 상세 정보 수정·삭제 · 컬렉션 통계 및 시각화</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 핵심 사용 흐름</h2>
+        <div class="flow">
+          굿즈 등록 → 정보 저장 → 컬렉션 확인 → 검색·필터 → 상세 정보 확인 → 컬렉션 통계 확인
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 주요 화면 구성 (3개)</h2>
+        <ul>
+          <li><strong>컬렉션 메인:</strong> 전체 굿즈 수, 검색창, 필터 칩(전체·작품명·캐릭터명·굿즈 종류), 카드 목록</li>
+          <li><strong>굿즈 등록:</strong> 이미지 + 장르명·캐릭터명·굿즈 종류·구매처·구매가격·구매일</li>
+          <li><strong>컬렉션 통계:</strong> 전체 굿즈 수, 작품별 보유 현황(막대), 종류별 보유 현황(원형/도넛)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 개발 순서</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React + Vite (화면 구성)</dd>
+          <dt>Backend/DB</dt><dd>Supabase (인증 · 데이터베이스)</dd>
+          <dt>Deploy</dt><dd>Vercel (서비스 배포)</dd>
+          <dt>개발 순서</dt><dd>① 굿즈 등록·목록 → ② 검색·필터 → ③ 컬렉션 통계·시각화</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 · KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 개인 소장품 관리 편의성 향상 및 컬렉션 규모·구성 직관적 파악</li>
+          <li><strong>KPI (3가지):</strong> 등록 굿즈 수 · 검색 이용 횟수 · 컬렉션 통계 조회 수 <em>(목표 수치 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 2개 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202422289 김혜진 · Goods COLLECT</span>
+    </footer>
+  </article>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[36] 권나영 — SceneCard 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #be123c;
+      --accent-soft: #fff1f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 11.9px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.6px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.48;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 4px 8px;
+      font-size: 11.8px;
+      line-height: 1.44;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">36 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표 · 프로토타입 시연 포함)</div>
+        <h1>SceneCard (씬카드) — 장면으로, 쉽고 효과적으로 복습하자</h1>
+        <p class="subtitle">유튜브 영상 속 영어 문장을 원래 음성과 장면 그대로 클릭 한 번에 저장하고 간격 반복으로 복습하는 서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422281 권나영</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 19:20 – 19:30</div>
+        <div><strong>출처</strong> <a href="https://www.youtube.com/watch?v=HkvxcciqIJk" target="_blank">youtube.com/watch?v=HkvxcciqIJk</a> (4:21)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 · 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 유튜브로 영어를 공부하는 직장인·대학생 (페르소나: 주 2~3회 회화 공부하는 27세 유진)</li>
+          <li><strong>문제:</strong> 캡처·메모에는 음성과 장면이 빠지고, 카드 직접 제작은 번거롭고 텍스트 복습은 지루해 저장만 하고 다시 보지 않음</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안 및 설계 결정</h2>
+        <ul>
+          <li><strong>3대 가치:</strong> ① 클릭 한 번 저장 ② 원래 음성·장면으로 복습 ③ 급한 카드 우선·별·연속 학습 동기 부여</li>
+          <li><strong>설계 결정:</strong> 크롬 확장으로 스크립트 읽기·저장 / 영상 다운로드 없이 ID+구간만 저장 / 번역 API 즉시 해석 / 여러 덱에 넣어도 카드당 복습 기록 1개 / 권한 구분(내 덱 ⋯ vs 남의 덱 +)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 및 우선순위</h2>
+        <ul>
+          <li><span class="tag">P1 MVP</span> 확장(문장 저장·덱 지정·해석 드롭다운·자동 저장), 웹(덱 관리·장면 복습 간격 반복)</li>
+          <li><span class="tag">P2</span> 카드 세부 수정(오타·구간 0.5초 조정), 덱 공유, 둘러보며 학습·저장</li>
+          <li><span class="tag">P3</span> 복습 현황·별 보상, 학습 방식 추가(영어→해석 / 해석→영어)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용 흐름 및 시연 화면</h2>
+        <div class="flow">
+          ① 확장: 스크립트 열기 → ② 문장 + 저장(해석 포함) → ③ 웹: 덱 정리 → ④ 복습 현황(급해요/보통/여유) → ⑤ 장면 복습·기억도 선택 → ⑥ 별·연속 학습
+        </div>
+        <ul>
+          <li><strong>시연:</strong> 확장 패널 · 내 저장소 · 복습 현황(3주 기록) · 장면 복습(모름/헷갈림/기억함) · 둘러보기</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조</h2>
+        <dl class="kv">
+          <dt>확장</dt><dd>Chrome Extension (스크립트 읽기 · 카드 저장)</dd>
+          <dt>Frontend</dt><dd>React + TS + Vite (저장소 · 복습 웹 화면)</dd>
+          <dt>재생·번역</dt><dd>YouTube IFrame API (구간 재생), 번역 API (Edge Function 경유)</dd>
+          <dt>BE / 배포</dt><dd>Supabase (인증 · DB), Vercel (웹 배포)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 · KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 문장마다 직접 입력하던 카드 제작을 클릭 한 번으로 줄이고 장면 복습을 습관화</li>
+          <li><strong>KPI (4가지):</strong> 주간 저장 카드 수 · 복습 완료율 · 연속 학습일 · 7일 뒤 재방문율 <em>(목표 수치 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표, 원페이저 슬라이드 및 프로토타입 시연 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202422281 권나영 · SceneCard (씬카드)</span>
+    </footer>
+  </article>
+</body>
+</html>
