@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[16] 김동호 — ALTF 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.1px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 10.5px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">16 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>ALTF (A Leap Toward the Future) — 비교하고, 모으고, 만기까지</h1>
+        <p class="subtitle">사회초년생이 예·적금을 실제 받을 돈(세후 실수령액)으로 비교하고, 가입한 상품을 만기까지 관리하는 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202221128 김동호 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 19:00 – 19:10</div>
+        <div><strong>출처</strong> <a href="https://www.youtube.com/watch?v=wxufeAode1k" target="_blank">youtube.com/watch?v=wxufeAode1k</a> (6:20)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 · 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 사회초년생 (페르소나: 입사 3개월 차 24세 강섬희, 월 30만 원 1년 목돈 마련 목표)</li>
+          <li><strong>문제:</strong> 은행마다 다른 우대조건으로 실제 금리 판단 어려움, 세후 이자·만기일 직접 계산 부담, 여러 상품의 만기 관리 분산</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안 · 핵심 가치</h2>
+        <ul>
+          <li><strong>실수령액 비교:</strong> 금액·기간 입력 → 세후 수령액 순 정렬</li>
+          <li><strong>내 우대금리 반영:</strong> 채울 수 있는 우대조건만 선택해 금리 재계산</li>
+          <li><strong>만기까지 관리:</strong> 가입 상품 등록 → 만기일·진행률 한눈에 확인</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 · 우선순위</h2>
+        <ul>
+          <li><span class="tag">P1 MVP</span> 상품 검색·필터, 세후 실수령액 계산, 상품 비교(2~3개), 내 상품 등록·만기 대시보드</li>
+          <li><span class="tag">P2</span> 청년 상품, 만기 알림, 목표액 역산</li>
+          <li><span class="tag">P3</span> 우대조건 AI 파싱, 마이데이터 연동</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용 흐름 및 화면</h2>
+        <div class="flow">
+          <strong>사용자:</strong> 조건 입력 → 실수령액 목록 → 우대조건 반영 → 2~3개 비교 → 내 상품 등록
+        </div>
+        <div class="flow">
+          <strong>운영자:</strong> 데이터 동기화 → 정책 상품 등록 → 우대조건 태깅 → 검수 후 노출
+        </div>
+        <ul>
+          <li>가입은 은행에서 진행 후 ALTF에 등록 관리 / 화면: 좌측 필터(월 납입액·기간·우대조건) + 우측 세후 수령액 순 비교 목록</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 · 개발 · 설계 판단</h2>
+        <dl class="kv">
+          <dt>스택</dt><dd>React + Vite, Supabase, Vercel</dd>
+          <dt>데이터</dt><dd>금감원 API → Edge Function (1일 1회) → DB → 화면 (+ 정책 상품 직접 등록)</dd>
+          <dt>개발(6주)</dt><dd>1주 기획·디자인 → 2~3주 API·DB → 4~5주 검색·비교 → 6주 배포·베타</dd>
+          <dt>규제 고려</dt><dd>계좌 자동 연동 대신 직접 등록(마이데이터 허가), 추천·중개 없는 정보·계산 도구로 한정(금소법)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 · KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 비교 시간 단축, 우대조건 오해로 인한 이자 손실 감소</li>
+          <li><strong>측정:</strong> 베타 사용자 15명 · Supabase 이벤트 로그 집계</li>
+        </ul>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">비교 실행률</div>
+            <div class="kpi-val">40%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">상품 등록률</div>
+            <div class="kpi-val">50%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">주간 재방문</div>
+            <div class="kpi-val">30%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202221128 김동호 · ALTF</span>
+    </footer>
+  </article>
+</body>
+</html>

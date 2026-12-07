@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[01] 권빛 — 무신사 스카우터 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">01 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>무신사 스카우터 (MUSINSA scouter)</h1>
+        <p class="subtitle">무신사 상품의 가격과 인기 랭킹을 정기 수집·기록해 과거 변화를 그래프로 시각화하는 패션 상품 분석 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202127188 권빛 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 16:30 – 16:40</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/XqSoMpJnKGg" target="_blank">youtu.be/XqSoMpJnKGg</a> (4:57)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 및 대상 사용자</h2>
+        <ul>
+          <li><strong>대상 사용자:</strong> 무신사에서 패션 상품을 검색·탐색하고 구매하는 온라인 쇼핑 이용자</li>
+          <li><strong>문제:</strong> 현재 판매 가격과 인기 순위는 확인 가능하나, 과거 가격과 랭킹 변화를 비교하기 어려워 할인·프로모션 등에서 합리적인 구매 시점을 판단하기 힘듦</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결 방안 및 핵심 가치</h2>
+        <ul>
+          <li><strong>해결 방안:</strong> 상품별 가격과 일간 랭킹을 정기 수집·DB 누적 저장 후 시계열 그래프로 시각화</li>
+          <li><strong>가격 투명성:</strong> 현재 가격과 과거 가격 비교</li>
+          <li><strong>트렌드 분석:</strong> 상품별 일간 랭킹 변화로 인기도 흐름 확인</li>
+          <li><strong>간편한 탐색:</strong> 상품명·브랜드 검색으로 상품 정보·히스토리 통합 확인</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 및 우선순위</h2>
+        <ul>
+          <li><span class="tag">P1 핵심</span> 상품 정보·랭킹 정기 수집, 상품·브랜드 검색, 상세 조회, 가격·랭킹 히스토리 그래프</li>
+          <li><span class="tag">P2 중요</span> 그래프 조회 기간 선택, 최고·최저 가격 및 순위 변화 분석</li>
+          <li><span class="tag">P3 확장</span> 관심 상품 등록, 목표 가격 도달 알림</li>
+          <li><span class="tag">MVP</span> 데이터 수집 → 상품 검색 → 가격·랭킹 히스토리 조회</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용자 흐름 및 화면</h2>
+        <div class="flow">
+          메인페이지 접속 → 상품·브랜드 검색 → 검색 결과 확인 → 상품 상세페이지 이동 → 가격·랭킹 그래프 조회 → 구매 판단
+        </div>
+        <ul>
+          <li><strong>메인페이지:</strong> 검색창, 상품 목록(이미지·상품명·현재 가격)</li>
+          <li><strong>상세페이지:</strong> 상품 이미지·기본 정보, 날짜별 가격·인기 랭킹 그래프, 조회 기간 선택</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 개발 계획</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>SvelteKit, Chart.js (UI 및 그래프 시각화)</dd>
+          <dt>Backend</dt><dd>Python, FastAPI (데이터 조회 API)</dd>
+          <dt>수집</dt><dd>Python, Playwright (공개 상품 정보 크롤링 구상; 수집 전 접근 정책·기술 가능성 우선 검토)</dd>
+          <dt>Database</dt><dd>Supabase PostgreSQL (가격·랭킹 이력 저장)</dd>
+          <dt>Deployment</dt><dd>Vercel + Python 실행 환경</dd>
+          <dt>개발 순서</dt><dd>수집 가능성 검증 → DB 구축 → 검색·상세 구현 → 그래프 시각화 → 배포</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI (초기 목표치)</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 직접 기록·분산 탐색 없이 한 곳에서 가격 변동과 인기 추이를 확인해 탐색 시간 단축 및 합리적 구매 의사결정 지원</li>
+        </ul>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">데이터 수집 성공률</div>
+            <div class="kpi-val">95%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">검색 후 상세 조회율</div>
+            <div class="kpi-val">30%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">7일 재방문율</div>
+            <div class="kpi-val">20%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>비고: 데이터 수집 범위는 무신사 관련 정책 및 기술적 가능성 검토 후 확정 예정</span>
+    </footer>
+  </article>
+</body>
+</html>

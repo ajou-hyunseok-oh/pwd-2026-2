@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[10] 조윤솔 — 주까 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.1px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .flow {
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">10 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>주까 | 주식을 까보다</h1>
+        <p class="subtitle">복잡한 주식 정보를 쉽게 풀어주고, 공시 수치 기반 AI 분석과 뉴스·여론을 통합해 스스로 투자 판단을 돕는 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422301 조윤솔 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 18:00 – 18:10</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/kZ_mlpRyhME" target="_blank">youtu.be/kZ_mlpRyhME</a> (6:39)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 및 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 주식을 시작한 초보 개인 투자자, 투자 정보를 쉽고 효율적으로 확인하고 싶은 개인 투자자</li>
+          <li><strong>문제:</strong> 재무제표·투자 용어가 어렵고 재무·뉴스·여론이 분산되어 있으며, 수치의 좋고 나쁨을 스스로 판단하기 어려움</li>
+          <li><strong>해결:</strong> 정보를 한곳에 통합하고 공시 수치 기반 계산 결과를 AI가 쉽게 설명 (출처·공시 기준일 표시)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 주요 기능 (1~4)</h2>
+        <ul>
+          <li><strong>① 쉬운 재무정보:</strong> 국내 종목 재무 그래프 시각화 + PER·PBR 등 용어 쉬운 설명</li>
+          <li><strong>② AI 기업 분석:</strong> 공시 기반 계산 결과로 긍정·주의 지표와 근거 설명 (AI 임의 수치 생성 방지)</li>
+          <li><strong>③ 뉴스 분석:</strong> 최신 뉴스 핵심 이슈 및 기업 영향 AI 요약·분석</li>
+          <li><strong>④ 여론·화제 종목:</strong> 커뮤니티 언급량 및 긍정·부정 반응 분석</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 (5~8)</h2>
+        <ul>
+          <li><strong>⑤ 큰손 보유종목 분석:</strong> 유명 투자자·기관의 공개 보유종목 및 지분 변동(SEC 공시 등) 분석</li>
+          <li><strong>⑥ 종목별 커뮤니티:</strong> 게시글·댓글 의견 교환, 이후 실시간 채팅 확장</li>
+          <li><strong>⑦ 해외 주식 확장:</strong> 국내 우선, 향후 미국 종목부터 단계적 확대</li>
+          <li><strong>⑧ 주간 AI 리포트:</strong> 주간 주목 종목·이슈 분석 리포트 이메일 발송</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용 흐름 및 UI 구상</h2>
+        <div class="flow">
+          종목 검색 → 재무·뉴스 확인 → AI 분석·여론 비교 → 스스로 판단
+        </div>
+        <ul>
+          <li><strong>UI 배치:</strong> 상단 종목 검색바 + 3열 통합 화면</li>
+          <li><strong>좌측:</strong> 재무정보 그래프 · AI 쉬운 설명</li>
+          <li><strong>중앙:</strong> 커뮤니티 여론 · 화제 종목</li>
+          <li><strong>우측:</strong> 큰손 보유종목(공시 기준) · 뉴스 분석</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조</h2>
+        <dl class="kv">
+          <dt>화면 / 배포</dt><dd>React + Vite / Vercel</dd>
+          <dt>서버 · DB</dt><dd>Supabase (인증 · DB · 종목별 커뮤니티)</dd>
+          <dt>공시</dt><dd>OpenDART API (재무·공시 정보)</dd>
+          <dt>AI</dt><dd>LLM API (계산된 지표·뉴스 자연어 설명)</dd>
+          <dt>데이터</dt><dd>별도 주가·뉴스 API, 이메일 API(리포트 발송)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 개인 투자자의 재무정보 이해도 향상, 기업 분석 시간 단축</li>
+          <li><strong>KPI:</strong> 종목 조회 수 · AI 분석 이용률 · 커뮤니티 참여율 · 주간 리포트 구독자 수 <em>(목표 수치 미언급)</em></li>
+          <li><strong>원칙:</strong> 매수·매도 추천이 아닌 정보 이해 지원 서비스</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202422301 조윤솔 · 주까 | 주식을 까보다</span>
+    </footer>
+  </article>
+</body>
+</html>

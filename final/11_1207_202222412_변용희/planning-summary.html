@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[11] 변용희 — 게임 정보 통합 웹서비스 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #334155;
+      --accent-soft: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">11 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>게임 정보 통합 웹서비스 (서비스명 미정)</h1>
+        <p class="subtitle">출시 예정·할인과 프로모션·게임 대회·산업 이슈를 한곳에서 확인하고 공식 발표·구매·시청으로 연결</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202222412 변용희 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 18:10 – 18:20</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/Xczfenfra1s" target="_blank">youtu.be/Xczfenfra1s</a> (6:42)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 사용자와 문제</h2>
+        <ul>
+          <li><strong>대상:</strong> 여러 게임을 즐기며 신작·할인·e스포츠·산업 소식에 관심 있는 게이머</li>
+          <li><strong>문제:</strong> 출시일·스토어 할인·대회 시간·산업 소식이 분산되어 반복 방문이 필요하고 중요한 일정·혜택을 놓치기 쉬움</li>
+          <li><strong>계기:</strong> 제작자 본인의 탐색 경험에서 출발, 주변 게이머 의견으로 검증 예정</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결 방법과 이용 흐름</h2>
+        <div class="flow">
+          홈 접속 → 관심 분야 선택 → 정보·출처 확인 → 공식 페이지 이동 (로그인 없이 기본 탐색)
+        </div>
+        <ul>
+          <li><strong>판단 기준 제공:</strong> 출시 확정/미정, 할인 종료일, 경기 상태, 출처·최종 확인 시점 표시</li>
+          <li><strong>행동 연결:</strong> 공식 발표, 구매 페이지, 공식 중계 시청 연결 (내부 중계는 임베드 지원 확인 후 적용)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능과 우선순위</h2>
+        <ul>
+          <li><span class="tag">P1 출시</span> 게임 소개 · 플랫폼별 일정 · 확정/미정 · 공식 발표</li>
+          <li><span class="tag">P1 할인</span> Steam·Epic·Battle.net 등 가격·할인율·종료일·구매 링크</li>
+          <li><span class="tag">P1 대회</span> 종목별 대회·경기 일정·진행 상태·공식 중계</li>
+          <li><span class="tag">P1 이슈</span> 개발 발표·기업 동향·정책/사회 이슈·원문</li>
+          <li><span class="tag">P2</span> 검색 · 필터 · 관심 항목 저장 <em>(정보량·자동화로 범위 조절)</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 주요 화면 구성</h2>
+        <ul>
+          <li><strong>구조:</strong> 통합 홈 + 4개 분야별 페이지 (모바일 세로 배치 반응형 UI)</li>
+          <li><strong>통합 홈:</strong> 상단 검색·분야별 탭(전체/출시 예정/할인/대회/산업 이슈) + 4개 요약 카드(출시 임박, 종료 임박 할인, 오늘의 경기, 주요 이슈)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조와 데이터 계획</h2>
+        <dl class="kv">
+          <dt>구조</dt><dd>화면(반응형 UI) · 서버(수집/정리/제공) · 저장(정보+출처/확인 시점)</dd>
+          <dt>스택·출처</dt><dd>API 제공 여부·이용 조건 조사 후 확정 예정 (초기 수동 등록 허용)</dd>
+          <dt>데이터 흐름</dt><dd>출처 확인 → 수집·등록 → 항목 정리 → 저장 → 화면 표시 → 갱신</dd>
+          <dt>기준</dt><dd>한국 시간 기준, 지역·통화 표시, 만료 할인·변경 일정 관리</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 개발 계획과 성과 확인</h2>
+        <ul>
+          <li><strong>1단계:</strong> 화면 설계 · 출처 확인 · 기술 선택</li>
+          <li><strong>2단계:</strong> 4개 영역 구현 · 배포 · 정보 갱신</li>
+          <li><strong>3단계:</strong> 사용자 테스트 · 검색과 필터 개선</li>
+          <li><strong>기대효과:</strong> 탐색 부담과 일정 누락 감소</li>
+          <li><strong>KPI:</strong> 정보 탐색 시간 · 찾기 성공률 · 공식 링크 클릭률 <em>(테스트 후 목표 수치 설정)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202222412 변용희 · 게임 정보 통합 웹서비스</span>
+    </footer>
+  </article>
+</body>
+</html>

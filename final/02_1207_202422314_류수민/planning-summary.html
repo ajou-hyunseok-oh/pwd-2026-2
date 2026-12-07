@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[02] 류수민 — Routefinder 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 14px; font-weight: 800; color: var(--accent); margin-top: 3px; }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">02 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>Routefinder (루트파인더)</h1>
+        <p class="subtitle">찾고, 모이고, 기록하다: 암벽등반가를 위한 올인원 루트 탐색 커뮤니티 플랫폼</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422314 류수민</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 16:40 – 16:50</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/d2NFzzArC1E" target="_blank">youtu.be/d2NFzzArC1E</a> (3:15)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제점 및 대상 사용자</h2>
+        <ul>
+          <li><strong>대상 사용자:</strong> 야외 암벽등반가 및 동호인</li>
+          <li><strong>정보 파편화:</strong> 국내 등반지 정보가 블로그·카페·SNS에 분산되어 일관된 정확도 확보 및 수집 부담</li>
+          <li><strong>플랫폼 부재:</strong> 해외(Mountain Project, theCrag) 대비 국내 전용 등반 플랫폼 부족</li>
+          <li><strong>소통 피로:</strong> 카카오톡·SNS 단체방에서 블로그 링크·지도 위치를 개별 공유하며 일정 조율하는 번거로움</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안 및 핵심 가치</h2>
+        <ul>
+          <li><strong>통합 데이터 구축:</strong> 전국 암벽등반지 위치 및 정보를 한눈에 시각화</li>
+          <li><strong>커뮤니티 + 메신저 결합:</strong> 소규모 그룹 생성 및 <code>#태그</code> 기반 웹 정보 즉시 공유</li>
+          <li><strong>핵심 가치 (발표):</strong> <strong>명확성</strong>(한눈에 정보 파악) · <strong>연결성</strong>(소통 통합) · <strong>지속성</strong>(등반 기록 자산 축적)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 및 우선순위</h2>
+        <ul>
+          <li><strong>등반지 검색:</strong> 지도 기반 위치 탐색 및 난이도·지형별 필터링</li>
+          <li><strong>그룹 메신저:</strong> 실시간 채팅 및 웹 알람 기반 일정 알림</li>
+          <li><strong>정보 태그 연동:</strong> 채팅창 내 <code>#키워드</code> 입력 시 등반지 상세 정보를 카드 형태로 즉시 공유</li>
+          <li><strong>등반 기록(Log):</strong> 완등 인증, 사진·기록 작성 및 개인 프로필 저장</li>
+          <li><span class="tag">단계</span> 1단계 지도·검색·기록 → 2단계 실시간 채팅·<code>#</code> 공유 → 3단계 일정 알람·마이페이지·배포</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용 흐름 및 화면</h2>
+        <div class="flow">
+          STEP 1 등반 정보 조사 → STEP 2 동호인 모집 → STEP 3 채팅 &amp; 정보공유 → STEP 4 등반 기록 작성
+        </div>
+        <ul>
+          <li><strong>메인 탐색 화면:</strong> 지도 중심 등반지·난이도별 루트 탐색</li>
+          <li><strong>루트 상세 페이지:</strong> 등반지·루트 상세 정보</li>
+          <li><strong>메신저 화면:</strong> 소규모 그룹 채팅 + <code>#</code> 카드 정보 공유</li>
+          <li><strong>마이페이지:</strong> 완등 기록·사진 갤러리 중심 개인 프로필</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 개발 계획</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React + Vite (빠른 컴포넌트 개발 및 모듈화)</dd>
+          <dt>Backend/DB</dt><dd>Supabase (Auth + PostgreSQL + Realtime DB + 서버리스 원스톱, 별도 Node.js 서버 미구축)</dd>
+          <dt>Map API</dt><dd>Kakao Maps (국내 등반지 위치 시각화 최적화)</dd>
+          <dt>Deployment</dt><dd>Vercel (GitHub 연동 무료 웹 배포)</dd>
+          <dt>개발 순서</dt><dd>1단계 지도 탐색 MVP → 2단계 Realtime 채팅·<code>#</code> 공유 → 3단계 마이페이지·최종 배포</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 핵심 KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 등반가의 정보 탐색 시간 단축 및 국내 암벽등반 동호인 커뮤니티 활성화</li>
+          <li><strong>목표 수치:</strong> 영상·슬라이드 내 구체적 수치 미언급</li>
+        </ul>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">핵심 지표 1</div>
+            <div class="kpi-val">검색 전환율</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">핵심 지표 2</div>
+            <div class="kpi-val">그룹 생성 수</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>출처 설명란 표기: 발표자 202422314 류수민</span>
+    </footer>
+  </article>
+</body>
+</html>

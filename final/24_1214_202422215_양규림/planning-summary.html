@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[24] 양규림 — Trip Patch 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 11.9px;
+      line-height: 1.47;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.6px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.48;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 11.8px;
+      line-height: 1.44;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">24 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>Trip Patch (트립 패치) — 다시 짜지 말고, 고쳐 쓰세요</h1>
+        <p class="subtitle">여행 중 일정이 밀렸을 때 구멍 난 일정에 딱 맞는 대체 패치를 덧대는 AI·최적화 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422215 양규림 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 17:20 – 17:30</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/gH8CwUfO5HQ" target="_blank">youtu.be/gH8CwUfO5HQ</a> (5:58)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 및 기획 근거</h2>
+        <ul>
+          <li><strong>문제:</strong> 일정 지연 시 운영시간·예약 시각·이동시간·동행자 체력 4가지를 동시에 계산해야 해 중요 일정까지 연쇄 붕괴</li>
+          <li><strong>타깃:</strong> 계획형 자유여행자 (페르소나: 부모님과 도쿄 3박 4일 여행 중인 27세 직장인 김여행)</li>
+          <li><strong>근거:</strong> 제약 여행 계획 성공률 GPT-4 단독 0.6% → 솔버 결합 94% / AI 기획 희망 89% vs AI 단독 결정 12%</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 핵심 가치 및 기능 우선순위</h2>
+        <ul>
+          <li><strong>가치:</strong> 의도 보존 · 최소 변경 · 맞춤 반영 (계산은 알고리즘, 최종 결정은 사용자)</li>
+          <li><span class="tag">P1 MVP</span> 일정 등록·자동 구조화, 보존 등급(꼭·좋음·없어도 됨), 복구안 계산·대체 장소 제안, 변경 비교·이유 설명·재계산, 여행 성향 프로필</li>
+          <li><span class="tag">P2</span> 동행자와 맞추기 · 링크 공유</li>
+          <li><span class="tag">P3</span> 날씨 · 위치 기반 지연 감지</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 사용자 흐름 및 화면 (4개)</h2>
+        <div class="flow">
+          ① 성향·일정 등록 → ② 상황 입력 → ③ 복구안 검토(되살리기·재계산) → ④ 확정·공유
+        </div>
+        <ul>
+          <li><strong>패치워크 UI:</strong> ① 홈·오늘의 일정(지도·실 연결·등급 뱃지) ② 구멍 발견·충돌 요약 ③ 패치 고르기(보존율·위반 0건·되살리기) ④ 확정 완료·링크 공유</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 복구 파이프라인 (5단계)</h2>
+        <ul>
+          <li><strong>핵심 원칙:</strong> LLM은 해석·설명만, 계산·검증은 알고리즘</li>
+          <li>① <strong>파서(LLM)</strong>: 상황 문장 → 구조화 JSON</li>
+          <li>② <strong>장소·이동</strong>: Google Places/Routes 조회·캐시</li>
+          <li>③ <strong>복구 엔진</strong>: OR-Tools 제약 최적화(후보 2~3개)</li>
+          <li>④ <strong>검증기</strong>: 위반 수·보존율 재검사</li>
+          <li>⑤ <strong>설명(LLM)</strong>: 전후 diff 기반 변경 이유 설명</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 스택 및 개발 계획</h2>
+        <dl class="kv">
+          <dt>FE / BE</dt><dd>React + Vite / FastAPI + OR-Tools</dd>
+          <dt>DB·인증</dt><dd>Supabase (일정 버전·여행시간 캐시)</dd>
+          <dt>AI·데이터</dt><dd>LLM 구조화 출력 · Google Places / Routes</dd>
+          <dt>배포</dt><dd>Vercel · Render</dd>
+          <dt>개발(4단계)</dt><dd>① 복구 코어 → ② 서비스 흐름(화면 ①~④) → ③ 신뢰·설명 → ④ 배포·검증(여유 시 P2)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 구멍 난 일정 계산 시간 단축, 중요 경험을 지킨 채 여행 지속</li>
+          <li><strong>KPI 1:</strong> 예약·운영시간 위반 <strong>0건</strong> (테스트 시나리오)</li>
+          <li><strong>KPI 2:</strong> 원래 일정 보존율 (단순 밀기·LLM 단독과 비교)</li>
+          <li><strong>KPI 3:</strong> 복구안 그대로 확정 비율 (사용자 테스트)</li>
+          <li><em>(보존율·확정 비율 목표 수치는 테스트 후 측정 예정)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 2개 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202422215 양규림 · Trip Patch</span>
+    </footer>
+  </article>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[05] 김희수 — 모먼트리 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--accent); }
+    .kpi-desc { font-size: 11px; color: var(--text); margin-top: 2px; }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">05 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>모먼트리 (Momentree)</h1>
+        <p class="subtitle">마음의 조각들이 모여 따뜻한 숲이 되는 공간 — 시·가사·일기 등 짧은 글 익명 공감 공유 및 위기 안전망 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202522272 김희수 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 17:10 – 17:20</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/wlRUIq7oMzQ" target="_blank">youtu.be/wlRUIq7oMzQ</a> (7:05)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 및 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 시·가사·일기 등 짧은 글을 쓰는 일반인 (페르소나: 26세 직장인 지민)</li>
+          <li><strong>작성자:</strong> 블로그는 읽는 사람 부재, 웹소설 등은 전문가 중심·분량 부담</li>
+          <li><strong>독자:</strong> 자극적 글 사이에서 마음에 닿는 글을 찾기 어렵고 지침</li>
+          <li><strong>위태로운 사용자:</strong> 상담 전 단계에서 일상적으로 마음을 안전하게 표현할 공간 부재</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 핵심 가치 및 기능 우선순위</h2>
+        <ul>
+          <li><strong>핵심 가치:</strong> 공감 중심 짧은 글 · 동의 기반 신원 확인(평소 익명, 위급 시 운영자만 확인·법률 검토 후 확정) · 위기 키워드 알림(자살·자해·유서 등 명확한 키워드만)</li>
+          <li><span class="tag">P1 MVP</span> 가입·익명 닉네임·동의, 카테고리별 글 작성·조회, 댓글·공감, 신고·차단, 위기 알림·도움 안내, 운영자 대시보드</li>
+          <li><span class="tag">P2</span> 나뭇잎 적립(랭킹 없음·일일 상한), 익명 작성자 구독·알림</li>
+          <li><span class="tag">P3</span> 1:1 채팅(차단·신고 모니터링 등 안전장치 후 도입)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 사용 흐름 및 안전장치</h2>
+        <ul>
+          <li><strong>작성자:</strong> 가입·동의 → 글 작성 → 위기 키워드 감지 시 응원 문구·상담 전화 안내 즉시 표시 → 공감·댓글 → 나뭇잎 적립</li>
+          <li><strong>독자:</strong> 카테고리 탐색 → 글 읽기 → 공감·댓글 → 신고·차단 → 나뭇잎 구독</li>
+          <li><strong>운영자:</strong> 위기 알림 확인·맥락 검토·연락 대응 / 신고 접수·검토·경고·중단·정지</li>
+          <li><strong>한계 보완:</strong> 키워드 미감지(우회 표현)는 신고로 보완, 운영자 대응 매뉴얼 필요</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 주요 화면 구상 (5개)</h2>
+        <ul>
+          <li><strong>가입:</strong> 이메일·익명 닉네임, 약관·신원정보 별도 동의, 운영자만 확인 고지</li>
+          <li><strong>피드:</strong> 카테고리 탭(시·가사·일기), 공감 카드, 글쓰기</li>
+          <li><strong>글 작성:</strong> 카테고리·제목·본문, 위기 시 도움 안내 즉시 표시</li>
+          <li><strong>글 상세:</strong> 공감·구독·신고·차단·댓글 한 화면 제공</li>
+          <li><strong>운영자:</strong> 위기 알림·신고 통합 확인 및 제재 처리</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 개발 계획</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React + Vite (화면 · 인터랙션)</dd>
+          <dt>Backend/DB</dt><dd>Supabase (인증 · DB · 서버 키워드 감지 및 알림 테이블 기록; 신원·알림은 운영자 계정만 접근)</dd>
+          <dt>Deployment</dt><dd>Vercel (프론트엔드 배포)</dd>
+          <dt>개발 계획</dt><dd>1. 설계(와이어프레임·DB) → 2. MVP 개발(P1) → 3. 테스트(소수 이용자·키워드/신고 보완) → 4. 확장(나뭇잎·구독)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 성과 확인(KPI) 및 기대효과</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">참여</div>
+            <div class="kpi-desc">글 작성 수 · 재방문율</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">공감</div>
+            <div class="kpi-desc">글당 공감 · 댓글 수</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">안전</div>
+            <div class="kpi-desc">신고 처리 · 위기 알림 확인 시간</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">만족</div>
+            <div class="kpi-desc">설문: "위로가 됐나요?"</div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>기대효과:</strong> 짧은 글로 공감을 나누고 위험한 순간엔 누군가 손을 내미는 안전한 공간 제공 *(KPI 수치 미언급)*</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 6개 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202522272 김희수 · 모먼트리 (Momentree)</span>
+    </footer>
+  </article>
+</body>
+</html>

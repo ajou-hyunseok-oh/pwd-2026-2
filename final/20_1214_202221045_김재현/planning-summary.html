@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[20] 김재현 — VANITAS 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 5px 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">20 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표 · 라이브 시연 포함)</div>
+        <h1>VANITAS (바니타스) — 블루아카이브 재화·픽업 플래너</h1>
+        <p class="subtitle">보유 재화·수급·AP 구매·모집 일정을 연결해 캐릭터 확보 가능 판정과 선택 대안을 제시하는 웹서비스 (vanitas.live)</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202221045 김재현 (미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 16:40 – 16:50</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/nvZXv4-I0ng" target="_blank">youtu.be/nvZXv4-I0ng</a> (4:46)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 대상 사용자 및 문제 정의</h2>
+        <ul>
+          <li><strong>대상:</strong> '블루 아카이브' 유저 (확정 모집에 청휘석 24,000개 필요, 오프라인 행사 참여 제한용 계정 레벨 목표 계산 필요)</li>
+          <li><strong>기존 한계:</strong> 유사 사이트(원류로그 등)는 계산기가 복잡하고, 픽업 플래너도 일정 체크 수준에 그침</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 핵심 가치 (차별점)</h2>
+        <ul>
+          <li><strong>결정 지원:</strong> "무엇이 언제 오는지"를 넘어, 목표 학생·우선순위별 확보 가능 판정 및 대안 제시(예: 2순위 포기 시 3·4순위 확보)</li>
+          <li><strong>재화 간 교환 연계:</strong> 청휘석으로 AP 구매 시 레벨업 가속 ↔ 모집용 청휘석 감소 관계를 공유 상태로 동시 계산</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 기능 우선순위 (3단계)</h2>
+        <ul>
+          <li><span class="tag">Plan 1</span> 계산기 3종 — 청휘석 수급, 천장·확률, 레벨업 소요일 <em>(vanitas.live 라이브 구현)</em></li>
+          <li><span class="tag">Plan 2</span> 픽업 플래너(계산기 결과 연계·대안 제시), 관리자 페이지</li>
+          <li><span class="tag">Plan 3</span> 일본 서버 대응 일본어 버전</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 라이브 시연 화면 (3종)</h2>
+        <ul>
+          <li><strong>청휘석 수급:</strong> 보유 재화·목표일·AP 구매·보상 선택 → 예상 수급·가능 연차·잔고 추이 (레벨업 계산기와 상태 공유)</li>
+          <li><strong>레벨업:</strong> 현재/목표 레벨·AP 수급·구매 입력 → 도달 소요일·예상일·AP 구매 소비 청휘석·추이 차트</li>
+          <li><strong>천장·확률:</strong> 보유 청휘석·티켓·포인트 → 확정 여부/부족량·연차별 획득 확률 차트</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 데이터 검증</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>SvelteKit, TypeScript, Tailwind CSS (연쇄 재계산에 반응성 모델 적합)</dd>
+          <dt>데이터</dt><dd>현재 JSON → Plan 2에서 Supabase DB·관리자 페이지 이전</dd>
+          <dt>배포</dt><dd>Cloudflare Pages (vanitas.live)</dd>
+          <dt>검증</dt><dd>GitHub Actions 자동 검수 스크립트 + 9/17부터 본인 계정 수급 매일 기록·대조</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 개발 순서 및 성과 확인 (KPI)</h2>
+        <ul>
+          <li><strong>개발 순서:</strong> 디자인 통일 후 v0.1 선공개 → 픽업 플래너 개발</li>
+          <li><strong>분석 도구:</strong> Umami (익명 사용 통계)</li>
+          <li><strong>KPI:</strong> 계산 실행 횟수, 재방문 비율, 플래너 출시 후 판정 결과 확인 비율 <em>(목표 수치 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 라이브 데모(vanitas.live) 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202221045 김재현 · VANITAS</span>
+    </footer>
+  </article>
+</body>
+</html>

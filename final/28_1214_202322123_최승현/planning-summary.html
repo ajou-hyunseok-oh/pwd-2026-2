@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[28] 최승현 — 등성일지(MeijoLog) 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #166534;
+      --accent-soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.1px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 5px 8px;
+      font-size: 12.1px;
+      line-height: 1.48;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">28 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>등성일지(登城日誌) · MeijoLog</h1>
+        <p class="subtitle">일본 100명성 스탬프 랠리 통합 가이드 — 최신 현장 정보 큐레이션 도감 및 개인 스탬프 수집 대시보드</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202322123 최승현</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 18:00 – 18:10</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/mBgRDi4GNH8" target="_blank">youtu.be/mBgRDi4GNH8</a> (5:09)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 · 대상 사용자</h2>
+        <ul>
+          <li><strong>대상:</strong> 일본 100명성 스탬프 랠리에 도전하는 자유 여행자 (발표자 본인 실제 진행 경험에서 출발)</li>
+          <li><strong>문제:</strong> 기존 블로그·SNS 정보가 파편화되고 오래되어 스탬프 비치처 이전·휴관일·인상된 입장료와 불일치 → 교차 검증 피로 및 헛걸음 발생</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결방안 및 주요 기능</h2>
+        <ul>
+          <li><strong>해결:</strong> 스탬프 위치·운영시간·최신 요금·교통편을 단일 큐레이션 도감으로 통합하고 디지털 수집 현황 관리</li>
+          <li><span class="tag">P1 핵심</span> 100명성 도감·필터(지역/미방문), 성별 상세 카드, 원클릭 날인·수집률 대시보드</li>
+          <li><span class="tag">P2 중요</span> 노선별 추천 교통패스 매칭, 성곽 탐방 팁, 방문 일자 기록</li>
+          <li><span class="tag">P3 보완</span> 여행자 간 실시간 현장 이슈(공사·스탬프 이전) 제보 댓글</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 핵심 사용 흐름</h2>
+        <div class="flow">
+          100명성 탐색 (필터링) → 최신 검증 정보(스탬프/입장료) 확인 → 현장 방문 및 스탬프 획득 → 개인 달성률 대시보드 갱신
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 상세 카드 구성 예시 (No.50 히코네성)</h2>
+        <ul>
+          <li><strong>스탬프 위치:</strong> 매표소가 아닌 개국기념관 내부 비치</li>
+          <li><strong>관람/휴관·요금:</strong> 연중무휴(단, 개국기념관 12/25~31 휴관) | 성인 1,000엔</li>
+          <li><strong>교통 &amp; 패스:</strong> JR 히코네역 도보 15분 | JR 간사이 와이드 패스(12,000엔)</li>
+          <li><strong>현장 꿀팁:</strong> 천수각 내부 계단 62도 급경사 미끄럼 주의</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React + Vite (모바일 우선 반응형 UI)</dd>
+          <dt>Backend/DB</dt><dd>Supabase (사용자 인증, 100명성 마스터 DB, 날인 기록)</dd>
+          <dt>Deploy</dt><dd>Vercel (지속적 배포 및 호스팅)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 정보 탐색 시간 단축 및 최신 현장 정보 확보로 헛걸음 없는 탐방 지원</li>
+          <li><strong>KPI 1:</strong> 100개 성 마스터 데이터 최신화율 <strong>100%</strong></li>
+          <li><strong>KPI 2:</strong> 유저당 평균 스탬프 등록 수 <em>(목표 수치 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202322123 최승현 · 등성일지(登城日誌)</span>
+    </footer>
+  </article>
+</body>
+</html>

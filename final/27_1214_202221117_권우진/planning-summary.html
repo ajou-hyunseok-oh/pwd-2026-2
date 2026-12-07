@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[27] 권우진 — ROUTINE FIT 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #dc2626;
+      --accent-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.7px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 11.9px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 10px; color: var(--muted); }
+    .kpi-val { font-size: 14px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">27 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>ROUTINE FIT (루틴핏) — 질문 기반 맞춤형 건강 루틴 서비스</h1>
+        <p class="subtitle">한 번의 문진으로 생활 루틴과 영양제 정보를 함께 제안하고 iHerb 구매까지 연결</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202221117 권우진 (디지털미디어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 17:50 – 18:00</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/OoledwbPj6Y" target="_blank">youtu.be/OoledwbPj6Y</a> (4:50)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 및 타깃 사용자</h2>
+        <ul>
+          <li><strong>타깃:</strong> 바쁜 20–40대 직장인 (수면·식사·운동 패턴 불규칙, 오늘 실천할 행동과 안전한 제품 비교 필요)</li>
+          <li><strong>시간 부족:</strong> 수면·운동·영양을 따로 관리할 시간 부족</li>
+          <li><strong>정보 과잉:</strong> 조언이 많아 선택이 어려움</li>
+          <li><strong>계획 미실현:</strong> 정교한 계획이 일상에서 중단됨</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결 방안 및 핵심 가치</h2>
+        <ul>
+          <li><strong>NOW:</strong> 오늘 지킬 3–5개 루틴</li>
+          <li><strong>FIT:</strong> 생활·건강·식습관 맞춤 분석</li>
+          <li><strong>SAFE:</strong> 복약·질환·알레르기·중복 안전 확인</li>
+          <li><strong>SHOP:</strong> 제품 비교 후 iHerb 연결</li>
+          <li><strong>LOOP:</strong> 기록과 주간 추천 조정</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 핵심 기능과 우선순위</h2>
+        <ul>
+          <li><span class="tag">P0</span> 생활·건강·식습관 문진과 분석</li>
+          <li><span class="tag">P0</span> 핵심 루틴과 두 가지 계획 모드</li>
+          <li><span class="tag">P0</span> 영양제 추천 · 안전 필터 · 주간 조정</li>
+          <li><span class="tag">P1</span> InBody OCR과 사용자 확인</li>
+          <li><span class="tag">P1</span> 제품 비교와 iHerb 구매 연결</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 UX 사용자 여정</h2>
+        <div class="flow">
+          01 문진·상태 분석 (InBody 선택) → 02 루틴(3~5개)·영양 추천·안전 확인 → 03 제품 비교·iHerb 구매
+        </div>
+        <ul>
+          <li><strong>순환:</strong> 실행·복용 기록 → 주간 리포트 → 다음 추천 조정</li>
+          <li><em>별도 화면 와이어프레임 미제시</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 12주 계획</h2>
+        <dl class="kv">
+          <dt>구조</dt><dd>웹 화면 → API → 분석·안전 엔진 → DB·파일 저장 → iHerb 연결 <em>(구체적 기술 스택명 미언급)</em></dd>
+          <dt>12주 계획</dt><dd>1–2주 설계 → 3–5주 루틴 MVP → 6–7주 영양·안전 → 8–9주 상세계획·InBody → 10–12주 iHerb·QA·파일럿</dd>
+          <dt>범위 고지</dt><dd>질병·결핍 확정 금지, 고위험군 추천 제한·전문가 상담 안내, iHerb 공식 정책 확인</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대 효과 및 KPI (목표치)</h2>
+        <ul>
+          <li><strong>기대 효과:</strong> 시작 부담 감소, 안전한 선택, 기록 기반 개선</li>
+        </ul>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">문진 완료율</div><div class="kpi-val">70%</div></div>
+          <div class="kpi-box"><div class="kpi-label">주간 완료율</div><div class="kpi-val">60%</div></div>
+          <div class="kpi-box"><div class="kpi-label">7일 재방문</div><div class="kpi-val">30%</div></div>
+          <div class="kpi-box"><div class="kpi-label">영양제 상세</div><div class="kpi-val">40%</div></div>
+          <div class="kpi-box"><div class="kpi-label">iHerb 이동</div><div class="kpi-val">15%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202221117 권우진 · ROUTINE FIT</span>
+    </footer>
+  </article>
+</body>
+</html>

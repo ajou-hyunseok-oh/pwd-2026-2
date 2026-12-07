@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[08] 심명진 — 책등 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12.3px;
+      line-height: 1.52;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 5px 8px;
+      font-size: 12.2px;
+      line-height: 1.48;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">08 · 기획 발표 요약 (주제 변경: 답장 노트 → 책등)</div>
+        <h1>책등</h1>
+        <p class="subtitle">오프라인 서점에서 느낀 책 탐색의 즐거움을 온라인으로 가져온 독서 기록 서비스 (배포 프로토타입: chaekdeung-one.vercel.app)</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202021508 심명진 (소프트웨어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 17:40 – 17:50</div>
+        <div><strong>출처</strong> <a href="https://www.youtube.com/watch?v=X-lhajzGTWA" target="_blank">youtube.com/watch?v=X-lhajzGTWA</a> (5:58)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> PainPoint &amp; Solution Concept</h2>
+        <ul>
+          <li><strong>PainPoint:</strong> 온라인 서점은 판매량순 등 기계적 정렬 목록 위주라 오프라인 서점 같은 책 탐색의 즐거움이 없음</li>
+          <li><strong>Solution:</strong> 서점에서처럼 남의 책장을 돌아다니다 책등을 뽑아 보고 마음에 들면 내 책장으로 가져옴</li>
+          <li><strong>소통 요소:</strong> 남의 책장을 구경하다 취향에 맞을 책을 간단한 메모와 함께 추천</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 핵심 사용 흐름</h2>
+        <div class="flow">
+          <strong>서점:</strong> 서점 입장 → 서가 구경·뽑아보기·구매 → 읽기 → 주변에 권하기
+        </div>
+        <div class="flow">
+          <strong>책등:</strong> 첫 화면에서 책장 만나기 → 책장 탐색·뽑아보기·내 책장에 가져오기 → 읽고 기록하며 채우기 → 책 추천·소통
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 (MVP 기준)</h2>
+        <ul>
+          <li><span class="tag">MVP 핵심</span> 무작위 책장 구경 · 책 뽑아보기 · 내 책장에 꽂기</li>
+          <li><span class="tag">확장/부가</span> 책 검색 · 읽은 책 표시 · 감상평 쓰기 · 문장 모으기 · 책장 팔로우 · 책 추천하기 · 책장 이미지 저장 · 책등 사진 올리기 · 이메일/Google/네이버 로그인</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 프로토타입 화면 (5개)</h2>
+        <ul>
+          <li><strong>1 첫 화면:</strong> 무작위 남의 책장 구경 및 내 책장으로 가져오기</li>
+          <li><strong>2 책 추천하기:</strong> 남의 책장에 메모와 함께 책 추천</li>
+          <li><strong>3 내 책장:</strong> 읽은 책·읽을 책을 실제 책등 사진으로 꽂아 기록</li>
+          <li><strong>4 책장 인증하기:</strong> 내 책장을 이미지 한 장으로 저장해 SNS 공유(바이럴 의도)</li>
+          <li><strong>5 휴대폰 첫 화면:</strong> 모바일 대응, 릴스처럼 위로 올려 다음 책장 탐색</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조</h2>
+        <dl class="kv">
+          <dt>Frontend</dt><dd>React + Vite (화면)</dd>
+          <dt>Backend</dt><dd>Node.js + Express (API, 책 정보 가져오기)</dd>
+          <dt>BaaS / DB</dt><dd>Supabase (DB, 인증, 사진 저장)</dd>
+          <dt>보안</dt><dd>PostgreSQL RLS (권한 제어)</dd>
+          <dt>Deployment</dt><dd>Vercel · Render (배포)</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 유저들이 책 탐색의 즐거움과 소통의 즐거움을 느끼는 것</li>
+          <li><strong>KPI 1:</strong> 남의 책장에서 내 책장으로 꽂은 책 수</li>
+          <li><strong>KPI 2:</strong> 추천받은 책 가운데 실제로 책장에 꽂은 비율</li>
+          <li><strong>KPI 3:</strong> 회원 한 명이 팔로우한 책장 수</li>
+          <li><em>(구체적 목표 수치는 영상·슬라이드 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이지 슬라이드(13스텝) 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202021508 심명진 · 책등 (2026-12-06 업로드)</span>
+    </footer>
+  </article>
+</body>
+</html>

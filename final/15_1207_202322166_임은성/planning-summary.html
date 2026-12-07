@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[15] 임은성 — 청소때 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #15803d;
+      --accent-soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 11.8px;
+      line-height: 1.44;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">15 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>청소때 — 청소 일정 관리 + 용품 안내</h1>
+        <p class="subtitle">잊기 쉬운 청소를 제때, 필요한 용품과 함께 — 자취생의 청소 준비와 실행을 연결하는 청소 루틴 콘텐츠 플랫폼</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202322166 임은성</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 18:50 – 19:00</div>
+        <div><strong>출처</strong> <a href="https://www.youtube.com/watch?v=vaqhJXxVxiY" target="_blank">youtube.com/watch?v=vaqhJXxVxiY</a> (4:22)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 대상 사용자 및 문제 정의</h2>
+        <ul>
+          <li><strong>대상:</strong> 자취를 시작한 대학생 (사용자: 자취 1년차 김서연 / 제작자: 자취 5년차 박지훈)</li>
+          <li><strong>문제 1 (용품):</strong> 세탁조·이불·싱크대 배수구 등 장주기 청소에 필요한 용품을 몰라 매번 검색·비교</li>
+          <li><strong>문제 2 (일정):</strong> 마지막 청소일·다음 청소 시기를 기억하기 어려움</li>
+          <li><strong>핵심 설계:</strong> 두 문제를 같은 화면에서 연속 해소</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결 방안 및 3역할 구조</h2>
+        <ul>
+          <li><strong>청소 루틴 팩:</strong> 준비물 + 용품 선택 기준 + 단계별 방법 + 체크리스트 + 안내 출처 + 일정 템플릿 (고르면 즉시 내 일정화)</li>
+          <li><strong>사용자:</strong> 조건 탐색 → 선택/모의 구매 → 내 일정 적용 → 완료 기록 → 다음 예정일 자동 갱신</li>
+          <li><strong>제작자 / 운영자:</strong> 팩 등록·전시 신청 → 운영자 안전(기기 손상 1순위)·출처·충실도 검토 후 전시관 배치 (유료 시 수수료 20% / 제작자 80%, 모의 포인트)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 기능 우선순위 및 첫 개발 범위</h2>
+        <ul>
+          <li><span class="tag">P1</span> 역할 구분 로그인, 조건 탐색·전시관, 모의 구매, 내 일정·완료 기록·주기 갱신, 팩 등록·전시 신청·수익 조회, 운영자 승인·반려</li>
+          <li><span class="tag">P2</span> 보유 용품 체크, 외부 알림, 후기·좋아요</li>
+          <li><strong>6개 팩으로 시작:</strong> 세탁조(통돌이/드럼), 침구(일반/반려동물), 싱크대 배수구, 원룸 입문 묶음(3종 통합)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 주요 화면 구성 (3개)</h2>
+        <ul>
+          <li><strong>① 홈·내 일정:</strong> 지난 청소 / 오늘 할 청소 / 다가오는 청소 3구역, 준비물·방법 보기 및 완료 버튼</li>
+          <li><strong>② 팩 상세:</strong> 준비물·선택 기준, 단계별 방법, 출처, 구매·일정 추가 CTA를 한 화면에 통합</li>
+          <li><strong>③ 전시 신청 검토 (운영자):</strong> 4대 기준 체크리스트 확인 후 승인·배치 또는 반려(사유 입력)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 개발 계획</h2>
+        <dl class="kv">
+          <dt>스택</dt><dd>Next.js (App Router · Server Action), Supabase (Auth·PostgreSQL·Storage·RLS), Vercel</dd>
+          <dt>보안</dt><dd>별도 백엔드 없음 · Server Action + RLS 2중 방어 (승인·구매·정산 서버 계산)</dd>
+          <dt>DB 초안</dt><dd>profiles, packs, routines, my_schedules, cleaning_logs, purchases</dd>
+          <dt>개발 순서</dt><dd>인증·설계 → <strong>일정 관리·완료 기록 최우선</strong> → 등록·승인 → 모의 구매·수익 → 검증·배포</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 검증 계획 및 성과 지표</h2>
+        <ul>
+          <li><strong>니즈 검증:</strong> 자취생 5명 인터뷰 + 첫 루틴 등록 과정 관찰 (유료 구매 의향은 인터뷰로 보완)</li>
+          <li><strong>KPI (신뢰도 순):</strong> ① 일정 적용률 ② 완료 기록률(예정일 7일 내) ③ 구매 전환율(모의 구매, 참고치) <em>(목표 수치 미언급)</em></li>
+          <li><strong>기대효과:</strong> 검색 부담 완화, 청소 실행 지원, 제작자 노하우 수익화 경로 제공</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 3개 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202322166 임은성 · 청소때 (니즈·구매 의향은 검증 전 가설로 명시)</span>
+    </footer>
+  </article>
+</body>
+</html>

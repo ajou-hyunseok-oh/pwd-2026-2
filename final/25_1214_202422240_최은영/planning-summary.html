@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[25] 최은영 — 과잠ZIP 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #9f1239;
+      --accent-soft: #fff1f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 11.9px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.6px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.48;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 11.9px;
+      line-height: 1.45;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">25 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>과잠ZIP — 과잠을 기록하고 디자인하다</h1>
+        <p class="subtitle">대학 과잠을 한곳에 기록하고 누구나 3D로 부위별 재질·색상·레터링을 커스텀해 시안 제안·투표까지 연결하는 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202422240 최은영</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 17:30 – 17:40</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/9NlORAfuL7E" target="_blank">youtu.be/9NlORAfuL7E</a> (5:36)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 및 사전 설문 (11명)</h2>
+        <ul>
+          <li><strong>현황:</strong> 소수만 시안을 만들고 대부분은 단톡방 투표만 참여, 직접 만들 도구 부재</li>
+          <li><strong>설문 결과:</strong> 정보 파편화 <strong>82%</strong>, 탐색 불편 <strong>55%</strong>, 직접 제작 경험 <strong>0%</strong></li>
+          <li><strong>니즈:</strong> 직접 디자인 제안 희망 <strong>73%</strong>, 최우선 요소 "쉽고 빠른 조작" <strong>73%</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 콘셉트 · 원칙 · 기능 우선순위</h2>
+        <ul>
+          <li><strong>원칙:</strong> 쉬운 클릭 조작 우선, <strong>주문·결제 제외</strong>(디자인·제안 집중)</li>
+          <li><span class="tag">P0 MVP</span> 3D 스튜디오(울·레더·나일론·색상·360°), 소재 정보 카드, 저장·공유·투표(도안·인스타 PNG, 투표 링크)</li>
+          <li><span class="tag">P1</span> 레터링(가슴·소매·등판), 아카이브·불러오기(학교·학과·연도 필터 목업)</li>
+          <li><span class="tag">P2·P3</span> 연도별 비교·컬러 프리셋·와펜 / 사이즈 가이드·착용 핏</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 핵심 사용 흐름 및 화면 (6개)</h2>
+        <div class="flow">
+          ① 디자인 시작 → ② 재질·색 바꾸기 → ③ 레터링 꾸미기 → ④ 이미지 저장 → ⑤ 링크 공유·투표
+        </div>
+        <ul>
+          <li><strong>진입 완화:</strong> 비회원 스튜디오 즉시 체험(저장 시 로그인), 링크 수신자 무로그인 1표 투표</li>
+          <li><strong>화면:</strong> 홈 · 아카이브 · 3D 스튜디오 · 내보내기 · 시안 투표 · My ZIP</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 3D 스튜디오 및 디자인 방향</h2>
+        <ul>
+          <li><strong>스튜디오 구성:</strong> 좌측 부위 선택(몸통·소매·리브·패치·레터링) / 중앙 360° 3D 모델 / 우측 재질·두께·계절감·색상 패널</li>
+          <li><strong>디자인 무드:</strong> "조작은 쉽게, 보기엔 패션 브랜드 쇼룸처럼" (에디토리얼 무드; 시연 클립은 AI 콘셉트 영상)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 및 개발 계획</h2>
+        <dl class="kv">
+          <dt>FE / 상태</dt><dd>React + Vite, Zustand</dd>
+          <dt>3D / 모델</dt><dd>R3F + Drei (GLB·Decal), Blender (파트 분리 GLB·PBR)</dd>
+          <dt>BE / 배포</dt><dd>Supabase (Auth·PostgreSQL·Storage), Vercel</dd>
+          <dt>개발(4단계)</dt><dd>① 설계·GLB → ② 3D 스튜디오 → ③ 저장·공유·투표 → ④ 배포·설문 응답자 테스트</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 및 KPI</h2>
+        <ul>
+          <li><strong>기대효과:</strong> 흩어진 과잠 정보 통합 및 누구나 직접 시안을 만들어 제안하는 환경 제공</li>
+          <li><strong>KPI (4가지):</strong> 시안 제작 완료율(시작 대비 저장률), 평균 제작 시간, 공유 링크당 투표 참여 수, 도안·인스타 이미지 저장 수 <em>(목표 수치 미언급)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 13개 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202422240 최은영 · 과잠ZIP</span>
+    </footer>
+  </article>
+</body>
+</html>

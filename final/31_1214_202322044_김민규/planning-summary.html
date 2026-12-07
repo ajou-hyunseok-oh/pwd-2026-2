@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[31] 김민규 — 러닝 네비게이션 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 11.9px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.6px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.48;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 11.8px;
+      line-height: 1.44;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 10px; color: var(--muted); }
+    .kpi-val { font-size: 14px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">31 · 최초 기획 발표 요약 (평가 참고용 · 12/14 발표)</div>
+        <h1>러닝 네비게이션 (Run-Navigation) — 뛰어서 잡는 더 빠른 길</h1>
+        <p class="subtitle">개인 페이스 기반 러닝 ETA와 실시간 버스 도착 정보를 비교해 뛰어서 탈 수 있는 더 빠른 정류장·필요 페이스를 제안하는 웹서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202322044 김민규 (소프트웨어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-14 (월) 18:30 – 18:40</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/WFnAfYeXwsM" target="_blank">youtu.be/WFnAfYeXwsM</a> (6:45)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 문제 정의 · 대상 사용자</h2>
+        <ul>
+          <li><strong>문제:</strong> 먼 정류장에 곧 오는 버스가 있어도 뛰어서 몇 분 걸릴지 몰라 감으로 뛰다 놓침 (지도 앱은 도보 기준, 러닝 앱은 길찾기 없음)</li>
+          <li><strong>주 사용자:</strong> 시간이 촉박해 뛸지 말지 고민하는 사람</li>
+          <li><strong>보조 사용자:</strong> 일상 이동을 뛰어서 하고 싶은 러너</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 해결 방안 · 핵심 가치</h2>
+        <ul>
+          <li><strong>판단 근거:</strong> 뛸지 말지를 출발 전에 숫자로 결정</li>
+          <li><strong>시간 단축:</strong> 먼 정류장의 빠른 버스로 대기 시간 감소</li>
+          <li><strong>내 페이스:</strong> 도보 평균이 아닌 개인 기준 ETA</li>
+          <li><strong>오차 보정:</strong> 버스 도착 정보 오차 고려해 도착 1분 전 기준 계산 (불가 시 추천 안 함)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 · 우선순위</h2>
+        <ul>
+          <li><span class="tag">P1 MVP</span> 러닝 ETA 길찾기(조깅/평소/전력) · 러닝 환승 추천 · 목표 시간 역계산 · 페이스 초기 설정(미입력 시 연령·성별 기본값)</li>
+          <li><span class="tag">P2</span> 실시간 위치·±초·음성 안내, 경사도 보정, 기록 누적 페이스 갱신</li>
+          <li><span class="tag">P3</span> 신호 대기 보정, Strava·GPX 연동, 즐겨찾기</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 사용 흐름 및 화면 (2개)</h2>
+        <div class="flow">
+          목적지 검색 → 대중교통 탭 → "뛰면 더 빠른 버스" 카드 → 필요 페이스 확인 → 러닝 안내 시작
+        </div>
+        <ul>
+          <li><strong>길찾기 결과:</strong> 기존 이동 수단 옆 '러닝' 탭 추가 (페이스 모드·도보 대비 단축)</li>
+          <li><strong>대중교통+러닝 환승:</strong> '뛰면 더 빨라요' 카드로 필요 페이스·여유 시간·단축 시간 표시</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 기술 구조 · 개발 계획</h2>
+        <dl class="kv">
+          <dt>FE / 배포</dt><dd>React + Vite / Vercel</dd>
+          <dt>지도·경로</dt><dd>TMAP 지도·보행자 경로 API, ODsay API, 경기도 버스도착 API</dd>
+          <dt>Backend</dt><dd>Supabase (Auth·PostgreSQL·Edge Functions API 키 보호)</dd>
+          <dt>개발(3단계)</dt><dd>① MVP(P1·수원·경기 지역) → ② 실시간 가이드·경사도 → ③ 신호 보정·외부 연동</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기대효과 · KPI</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">ETA 오차(예측 vs 실제)</div><div class="kpi-val">±10% 이내</div></div>
+          <div class="kpi-box"><div class="kpi-label">버스 탑승 성공률</div><div class="kpi-val">80% 이상</div></div>
+          <div class="kpi-box"><div class="kpi-label">평균 단축 시간</div><div class="kpi-val">측정</div></div>
+          <div class="kpi-box"><div class="kpi-label">러닝 탭 사용·재방문율</div><div class="kpi-val">측정</div></div>
+        </div>
+        <ul>
+          <li><strong>기대효과:</strong> 근거 있는 이동 결정·버스 놓침 감소, 대기·이동 시간 단축</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202322044 김민규 · 러닝 네비게이션 (Run-Navigation)</span>
+    </footer>
+  </article>
+</body>
+</html>

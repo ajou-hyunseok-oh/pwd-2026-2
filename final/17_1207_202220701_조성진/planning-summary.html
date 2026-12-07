@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[17] 조성진 — 모일곳 최초 기획 요약</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0369a1;
+      --accent-soft: #f0f9ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .subtitle { font-size: 13.5px; color: var(--muted); }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+    .card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    ul {
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .flow {
+      font-size: 11.8px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 4px 8px;
+      font-size: 11.9px;
+      line-height: 1.44;
+    }
+    .kv dt { font-weight: 700; color: var(--muted); }
+    .kv dd { color: var(--text); }
+    .footer {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; border: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <header class="header">
+      <div>
+        <div class="eyebrow">17 · 최초 기획 발표 요약 (평가 참고용)</div>
+        <h1>모일곳</h1>
+        <p class="subtitle">지도에서 장소를 추천하고 투표로 모임 장소를 정하는 웹 서비스</p>
+      </div>
+      <div class="meta">
+        <div><strong>발표자</strong> 202220701 조성진 (소프트웨어학과)</div>
+        <div><strong>발표일정</strong> 2026-12-07 (월) 19:10 – 19:20</div>
+        <div><strong>출처</strong> <a href="https://youtu.be/YoIAueqUVC4" target="_blank">youtu.be/YoIAueqUVC4</a> (3:25)</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2><span class="num">1</span> 목표 대상 및 기획 배경</h2>
+        <ul>
+          <li><strong>대상:</strong> 모임·식사자리 등을 계획하는 사람들 (개최자: 방 개설 / 참여자: 장소 등록·비교·투표)</li>
+          <li><strong>문제:</strong> 단체 채팅방에서 장소 링크·추천 이유가 대화에 묻히고, 채팅·지도 앱을 오가며 비교해야 하며, 팀장의 정리 부담과 불분명한 결정 시점으로 대화가 길어짐</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> 핵심 가치</h2>
+        <ul>
+          <li>지도에서 장소 후보의 위치와 추천 이유를 한 화면에서 비교</li>
+          <li>공개 집계와 익명 추천으로 의견 표현 지원</li>
+          <li>자동 마감과 Excel 결과 파일 전달로 개최자 정리 부담 감소</li>
+          <li>재입장 시 기존 후보와 투표 복원</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span> 주요 기능 및 우선순위</h2>
+        <ul>
+          <li><span class="tag">1순위 방</span> 5자리 코드·링크 입장, 관대(방별 아이디) / 엄격(구글 로그인), 최초 닉네임 고정, 익명 정책, 마감(기본 3일·최대 7일)</li>
+          <li><span class="tag">1순위 투표</span> 주소 필수·추천 이유 선택, 1인당 후보 기본 10개, 추천·비추천·취소</li>
+          <li><span class="tag">1순위 결과</span> 추천수 최고 선정(동률 공동 선정, 비추천 미반영), Excel 메일 전달·7일간 개최자 조회 후 자동 삭제</li>
+          <li><span class="tag">2순위</span> 거리·카테고리 필터, 마감 알림, 모바일 개선</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">4</span> 핵심 사용 흐름</h2>
+        <div class="flow">
+          방 생성·설정 → 코드/링크 공유 → 인증·최초 닉네임 설정 → 지도에서 후보 검색·등록 → 추천·비추천 투표 → 자동 마감 → 개최자 결과 확인
+        </div>
+        <ul>
+          <li>관대 방은 코드+아이디, 엄격 방은 구글 로그인으로 재입장</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">5</span> 주요 화면 와이어프레임 (4개)</h2>
+        <ul>
+          <li><strong>① 시작과 방 생성:</strong> 방 만들기, 코드 입장, 방 설정, 내 모임 보기</li>
+          <li><strong>② 모임방 지도·대시보드:</strong> 좌측 후보 목록·정렬·남은 시간 + 우측 지도 마커·길찾기</li>
+          <li><strong>③ 후보 등록:</strong> 장소·주소 검색(필수), 이름·이유(선택), 익명 정책</li>
+          <li><strong>④ 마감 결과(개최자 전용):</strong> 선정 장소, 집계, Excel 다운로드·메일 재발송(7일간)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">6</span> 기술 구조 및 비고</h2>
+        <dl class="kv">
+          <dt>화면</dt><dd>React, TypeScript, Vite</dd>
+          <dt>지도·인증</dt><dd>Kakao 지도·검색 API, Google Identity Services</dd>
+          <dt>서버·DB</dt><dd>Node.js, Express, PostgreSQL (세션·유일 제약 중복 방지)</dd>
+          <dt>결과 전달</dt><dd>Node.js 워커(자동 마감), ExcelJS, Nodemailer·SMTP</dd>
+          <dt>KPI</dt><dd><em>영상·슬라이드 내 별도 KPI 미언급</em></dd>
+        </dl>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>※ 영상 내 발표 및 원페이저 슬라이드 내용만 기반으로 작성 (추가 해석·과장 없음)</span>
+      <span>202220701 조성진 · 모일곳</span>
+    </footer>
+  </article>
+</body>
+</html>
