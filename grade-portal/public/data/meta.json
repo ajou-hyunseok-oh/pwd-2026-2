@@ -1,0 +1,72 @@
+{
+  "courseTitle": "실전 웹서비스 개발",
+  "courseCode": "M014-1",
+  "semester": "2026학년도 2학기",
+  "instructor": "오현석",
+  "updatedAt": "2026-12-23T16:23:14.628Z",
+  "status": "in_progress",
+  "statusLabel": "성적 집계 중 (항목별 순차 반영)",
+  "publishedItems": {
+    "attendance": true,
+    "assignments": false,
+    "projectDeliverable": false,
+    "projectPerformance": false,
+    "finalExam": false
+  },
+  "notice": "현재 출석 평가가 반영되어 있으며, 과제·프로젝트·기말고사 채점이 완료되는 대로 순차 업데이트됩니다. 성적 관련 문의 및 이의신청은 공지된 기간 내에 연락해 주세요.",
+  "criteria": {
+    "participation": [
+      {
+        "key": "attendance",
+        "label": "출석",
+        "weight": 10,
+        "detail": "결석 1회 -1.0점 · 지각 1회 -0.5점"
+      },
+      {
+        "key": "assignments",
+        "label": "과제",
+        "weight": 20,
+        "detail": "주차별 실습 및 과제 수행"
+      },
+      {
+        "key": "projectDeliverable",
+        "label": "프로젝트 결과물",
+        "weight": 20,
+        "detail": "기획·중간·기말 발표 및 웹/저장소 제출"
+      }
+    ],
+    "performance": [
+      {
+        "key": "finalExam",
+        "label": "기말고사",
+        "weight": 30,
+        "detail": "프로젝트 최종보고서 현장 작성 평가"
+      },
+      {
+        "key": "projectPerformance",
+        "label": "프로젝트 성과 평가",
+        "weight": 20,
+        "detail": "구현 완성도·실제 동작·기술 적용 평가"
+      }
+    ],
+    "groups": [
+      "소프트웨어융합대학 계열",
+      "소프트웨어융합대학 계열 외"
+    ],
+    "ratios": [
+      {
+        "grade": "A+ ~ A0",
+        "ratio": "40%"
+      },
+      {
+        "grade": "A+ ~ B0",
+        "ratio": "90%"
+      },
+      {
+        "grade": "C+ ~ F",
+        "ratio": "10%"
+      }
+    ],
+    "note": "학교 규정에 따라 평가 분할별 점수 총합 순위를 기준으로 학점을 산정합니다. (상대평가 제외 대상은 별도 기준 적용)"
+  }
+}

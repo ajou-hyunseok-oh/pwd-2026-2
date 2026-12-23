@@ -82,5 +82,10 @@ if (cardCount !== 13) {
   throw new Error(`Expected 13 lecture cards in index.html, found ${cardCount}.`);
 }
 
-await writeFile(path.join(outputRoot, 'index.html'), publishedIndex, 'utf8');
-console.log(`Built GitHub Pages site with lectures: ${releasedLectures.join(', ')}`);
+// Keep the lecture archive accessible at /archive.html while serving the grade portal at the site root.
+await writeFile(path.join(outputRoot, 'archive.html'), publishedIndex, 'utf8');
+
+const gradePortalDist = path.join(repoRoot, 'grade-portal', 'dist');
+await cp(gradePortalDist, outputRoot, { recursive: true });
+
+console.log(`Built GitHub Pages site (root: grade portal, archive: archive.html) with lectures: ${releasedLectures.join(', ')}`);

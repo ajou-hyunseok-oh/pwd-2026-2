@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 /ladder-game/students.csv
 /ladder-game/students.xls
+/grading/raw/
+/grading/data/
+/grade-portal/dist/

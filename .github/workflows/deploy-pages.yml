@@ -31,6 +31,10 @@ jobs:
         run: npm ci --prefix packages/web-deck
       - name: Validate lecture decks and code examples
         run: npm test --prefix packages/web-deck
+      - name: Install grade portal dependencies
+        run: npm ci --prefix grade-portal
+      - name: Build grade portal
+        run: npm run build --prefix grade-portal
       - name: Build released lectures
         run: node scripts/build-pages.mjs
       - name: Configure Pages
