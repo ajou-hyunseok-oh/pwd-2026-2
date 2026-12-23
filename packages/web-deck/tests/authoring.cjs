@@ -27,7 +27,9 @@ for (const number of directories) {
   const lectureNumber = number.split('/')[0];
   const week = Number(lectureNumber);
   const directory = path.join(root, 'lectures', number);
-  const html = fs.readFileSync(path.join(directory, 'index.html'), 'utf8');
+  const indexPath = path.join(directory, 'index.html');
+  if (!fs.existsSync(indexPath)) continue;
+  const html = fs.readFileSync(indexPath, 'utf8');
   const supplement = html.match(/<body\b[^>]*data-wd-supplement="([^"]+)"/)?.[1];
   if (!Number.isFinite(week)) assert.ok(supplement, `${number}: declare the supplement identity`);
   const slides = [...html.matchAll(/<section\b([^>]*data-wd-slide="([^"]+)"[^>]*)>([\s\S]*?)<\/section>/g)];

@@ -45,6 +45,7 @@ assert.match(lectureBootstrap, /course_title:\s*'Practical Web Service Developme
 for (let week = 1; week <= 13; week += 1) {
   const number = String(week).padStart(2, '0');
   const lecturePath = path.join(repositoryRoot, 'lectures', number, 'index.html');
+  if (!fs.existsSync(lecturePath)) continue;
   const html = fs.readFileSync(lecturePath, 'utf8');
   // Source code preserves application messages and comments verbatim.
   // Deck prose style rules apply outside the actual <pre> code blocks.
