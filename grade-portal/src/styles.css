@@ -93,6 +93,144 @@ a {
   padding: 0 1.25rem 4rem;
 }
 
+.main-container--center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem 5rem;
+}
+
+.minimal-home {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.minimal-box {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+}
+
+.minimal-eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.minimal-title {
+  margin: 0 0 2rem;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.minimal-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.minimal-step-label {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.minimal-step-label strong {
+  color: var(--ink);
+}
+
+.minimal-input-row {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 6px 20px rgba(23, 34, 30, 0.06);
+}
+
+.minimal-input-row:focus-within {
+  box-shadow: 0 8px 26px rgba(23, 34, 30, 0.12);
+}
+
+.minimal-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-family: inherit;
+}
+
+.minimal-input-row input:focus {
+  outline: none;
+}
+
+.minimal-vis-btn {
+  padding: 0 0.85rem;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.minimal-vis-btn:hover {
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.minimal-submit-btn {
+  padding: 0 1.4rem;
+  border: 0;
+  border-left: 1.5px solid var(--line-strong);
+  background: var(--ink);
+  color: var(--acid);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.minimal-submit-btn:hover:not(:disabled) {
+  background: #24362f;
+}
+
+.minimal-submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.minimal-error {
+  text-align: left;
+}
+
+.minimal-back-btn {
+  justify-self: center;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.minimal-back-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--ink-muted);

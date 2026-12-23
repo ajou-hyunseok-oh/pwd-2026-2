@@ -58,7 +58,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="main-container">
+      <main className={record ? 'main-container' : 'main-container main-container--center'}>
         {record ? (
           <StudentReport record={record} meta={meta} onLogout={handleLogout} />
         ) : (
@@ -67,6 +67,7 @@ export default function App() {
             onLookup={handleLookup}
             loading={loading}
             error={error}
+            onClearError={() => setError('')}
           />
         )}
       </main>
